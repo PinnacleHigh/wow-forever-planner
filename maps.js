@@ -1,6 +1,5 @@
 const BOSS_MAPS = {
-  
-"Chillhowl": {
+  "Chillhowl": {
     title: "Tactical Arena Replay — Perimeter Rotation & Frigid Squall",
     stages: [
       { label: "1. Edge Pull & Raid Spread", boss: {x:200,y:34}, mt: {x:188,y:20}, ot: {x:212,y:20}, melee: [{x:182,y:58},{x:200,y:62},{x:218,y:58}], ranged: [{x:145,y:115},{x:200,y:125},{x:255,y:115},{x:175,y:155},{x:225,y:155}], puddles: [], aoe: null, note: "Anchor Chillhowl against the outer wall. Ranged/Healers spread 5+ yds apart in the center floor." },
@@ -10,22 +9,22 @@ const BOSS_MAPS = {
     ]
   },
   "Khalith & Broodweaver Arrax": {
-    title: "Tactical Arena Replay — Twin Stack, Fixate Kite & Spiderlings",
+    title: "Tactical Arena Replay — Twin Cleave, Fixate Kite & Spiderlings",
     stages: [
-      { label: "1. Twin Stack & Cleave", boss: {x:185,y:110}, mt: {x:172,y:92}, ot: {x:215,y:92}, melee: [{x:175,y:136},{x:198,y:138},{x:220,y:136}], ranged: [{x:130,y:215},{x:175,y:225},{x:225,y:225},{x:270,y:215},{x:200,y:255}], puddles: [{x:215,y:110,r:14}], aoe: null, note: "Stack Khalith & Arrax side-by-side in upper-center so melee cleave both evenly." },
-      { label: "2. Fixate Kite Circle", boss: {x:145,y:140}, mt: {x:215,y:95}, ot: {x:215,y:110}, melee: [{x:188,y:132},{x:208,y:136},{x:228,y:132}], ranged: [{x:115,y:165},{x:170,y:225},{x:225,y:225},{x:270,y:215},{x:200,y:255}], puddles: [{x:215,y:110,r:14}], aoe: {x:145,y:140,r:30}, note: "Khalith Fixates a random player for 20s — slow her and kite in a tight circle near Arrax." },
-      { label: "3. Deepfrost Spiderlings", boss: {x:190,y:112}, mt: {x:175,y:92}, ot: {x:218,y:92}, melee: [{x:180,y:136},{x:200,y:138},{x:220,y:136}], ranged: [{x:140,y:205},{x:180,y:215},{x:220,y:215},{x:260,y:205},{x:200,y:245}], puddles: [{x:215,y:110,r:14},{x:165,y:125,r:18},{x:235,y:125,r:18}], aoe: null, note: "Frost Nova / snare Deepfrost Spiderlings onto the twin bosses and AoE cleave down." }
+      { label: "1. Twin Stack & Even Cleave", boss: {x:182,y:115}, mt: {x:168,y:96}, ot: {x:222,y:96}, melee: [{x:182,y:142},{x:200,y:146},{x:218,y:142}], ranged: [{x:135,y:215},{x:178,y:225},{x:222,y:225},{x:265,y:215},{x:200,y:255}], puddles: [{x:218,y:115,r:14}], aoe: null, note: "Tank Khalith & Arrax side-by-side in upper-center so melee cleave both evenly (neither boss may die solo)." },
+      { label: "2. Fixate Tight Kite Circle", boss: {x:152,y:145}, mt: {x:218,y:96}, ot: {x:172,y:110}, melee: [{x:196,y:136},{x:215,y:142},{x:232,y:136}], ranged: [{x:115,y:165},{x:175,y:225},{x:222,y:225},{x:265,y:215},{x:200,y:255}], puddles: [{x:218,y:115,r:14}], aoe: {x:152,y:145,r:28}, note: "Khalith Fixates a random player for 20s — slow her and kite in a tight circle near Arrax so Coiled Gallows never lands." },
+      { label: "3. Deepfrost Spiderling Cleave", boss: {x:185,y:115}, mt: {x:170,y:96}, ot: {x:222,y:96}, melee: [{x:182,y:142},{x:200,y:146},{x:218,y:142}], ranged: [{x:140,y:205},{x:180,y:215},{x:220,y:215},{x:260,y:205},{x:200,y:245}], puddles: [{x:218,y:115,r:14},{x:162,y:130,r:18},{x:238,y:130,r:18}], aoe: null, note: "Frost Nova / snare Deepfrost Spiderlings onto the twin bosses and AoE cleave down while cleansing Ruinous Blight." }
     ]
   },
   "Amethrax": {
     title: "Tactical Arena Replay — Frontal Tank Swap & Crystal Spire Dodge",
     stages: [
-      { label: "1. Center Hold & Frontal Cone", boss: {x:200,y:120}, mt: {x:200,y:92}, ot: {x:226,y:96}, melee: [{x:182,y:146},{x:200,y:150},{x:218,y:146}], ranged: [{x:125,y:210},{x:170,y:225},{x:230,y:225},{x:275,y:210},{x:200,y:250}], puddles: [], aoe: {x:200,y:92,r:26}, note: "Face Amethrax North away from raid. MT takes Crystal Breaker + Jagged Wounds → OT taunts." },
+      { label: "1. Center Hold & Frontal Cone", boss: {x:200,y:120}, mt: {x:200,y:92}, ot: {x:226,y:96}, melee: [{x:182,y:146},{x:200,y:150},{x:218,y:146}], ranged: [{x:125,y:210},{x:170,y:225},{x:230,y:225},{x:275,y:210},{x:200,y:250}], puddles: [], aoe: {x:200,y:92,r:26}, note: "Face Amethrax North away from raid. MT takes Crystal Breaker + Jagged Wounds → OT taunts immediately." },
       { label: "2. Unstable Amethyst & Spires", boss: {x:200,y:120}, mt: {x:222,y:92}, ot: {x:192,y:92}, melee: [{x:182,y:146},{x:200,y:150},{x:218,y:146}], ranged: [{x:110,y:190},{x:155,y:245},{x:245,y:245},{x:290,y:190},{x:200,y:265}], puddles: [{x:140,y:215,r:20},{x:260,y:215,r:20},{x:155,y:135,r:15},{x:245,y:135,r:15}], aoe: null, note: "Ranged step out of purple Unstable Amethyst pools; Crystal Spires spawn around mid-room." },
-      { label: "3. Spire Launch & Geode Pulse", boss: {x:160,y:145}, mt: {x:142,y:128}, ot: {x:172,y:122}, melee: [{x:155,y:172},{x:176,y:174},{x:192,y:166}], ranged: [{x:110,y:215},{x:165,y:250},{x:235,y:250},{x:285,y:215},{x:200,y:268}], puddles: [{x:140,y:215,r:20},{x:260,y:215,r:20}], aoe: {x:160,y:145,r:75}, note: "Tank kites boss away from Spires before Crystal Launch; pre-pop Arcane Prot for Geode Pulse." }
+      { label: "3. Spire Launch & Geode Pulse", boss: {x:160,y:145}, mt: {x:142,y:128}, ot: {x:172,y:122}, melee: [{x:155,y:172},{x:176,y:174},{x:192,y:166}], ranged: [{x:110,y:215},{x:165,y:250},{x:235,y:250},{x:285,y:215},{x:200,y:268}], puddles: [{x:140,y:215,r:20},{x:260,y:215,r:20}], aoe: {x:160,y:145,r:75}, note: "Tank kites boss away from Spires before Crystal Launch; pre-pop Arcane Prot for raid-wide Geode Pulse." }
     ]
   },
-    "Elder Tangleclaw": {
+  "Elder Tangleclaw": {
     title: "Tactical Arena Replay — 4-Totem Kill Order & 30% Resurgence",
     stages: [
       { label: "1. Center Hold & 2 Totems", boss: {x:200,y:140}, mt: {x:200,y:115}, ot: {x:224,y:120}, melee: [{x:184,y:164},{x:200,y:168},{x:216,y:164}], ranged: [{x:135,y:215},{x:180,y:228},{x:220,y:228},{x:265,y:215},{x:200,y:255}], puddles: [{x:145,y:125,r:14},{x:255,y:125,r:14}], aoe: null, note: "Hold boss center. Boss spawns 2 totems at a time — single-target swap immediately (AoE misses totems)." },
@@ -33,22 +32,22 @@ const BOSS_MAPS = {
       { label: "3. #2 Wind → #3 Water → #4 Earth", boss: {x:200,y:145}, mt: {x:200,y:120}, ot: {x:248,y:178}, melee: [{x:242,y:118},{x:258,y:128},{x:265,y:115}], ranged: [{x:125,y:195},{x:175,y:225},{x:225,y:225},{x:275,y:195},{x:200,y:255}], puddles: [{x:255,y:115,r:16},{x:145,y:185,r:16},{x:255,y:185,r:16}], aoe: {x:255,y:115,r:28}, note: "Swap #2 Wind Totem (stops Furious Assault), break #3 Water bubble if healer trapped, OT grabs #4 Earth Rumblers." }
     ]
   },
-    "Well of Sorrow": {
+  "Well of Sorrow": {
     title: "Tactical Arena Replay — Wide Spread & Corrupted Tears (4:00 Enrage)",
     stages: [
-      { label: "1. Wide Raid Spread", boss: {x:200,y:145}, mt: {x:200,y:118}, ot: {x:224,y:122}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [], aoe: null, note: "Spread around Well of Sorrow to minimize splash; burn hard from pull against the 4:00 enrage." },
-      { label: "2. Corrupted Tears Spawn", boss: {x:200,y:145}, mt: {x:200,y:118}, ot: {x:140,y:155}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [{x:135,y:155,r:16},{x:265,y:155,r:16}], aoe: {x:200,y:145,r:48}, note: "Ranged swap to destroy Corrupted Tears quickly while tanks/healers mitigate Hydraulic Press & Power Overwhelming." },
-      { label: "3. High-Stack Final Burn", boss: {x:200,y:145}, mt: {x:224,y:122}, ot: {x:200,y:118}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [], aoe: {x:200,y:145,r:68}, note: "Pop remaining offensive cooldowns, Spellblasting/Frenzy pots, and Mana Runes to beat the 4:00 Berserk." }
+      { label: "1. Wide Raid Spread", boss: {x:200,y:145}, mt: {x:200,y:118}, ot: {x:224,y:122}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [], aoe: {x:200,y:145,r:36}, note: "Spread around Well of Sorrow to avoid splash; burn hard from pull against the 4:00 enrage." },
+      { label: "2. Corrupted Tears Wave", boss: {x:200,y:145}, mt: {x:200,y:118}, ot: {x:140,y:155}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [{x:135,y:155,r:16},{x:265,y:155,r:16}], aoe: {x:200,y:145,r:54}, note: "Swap to burn Corrupted Tears adds immediately while Power Overwhelming stacks ramp up." },
+      { label: "3. High-Stack Burn (<4:00)", boss: {x:200,y:145}, mt: {x:224,y:122}, ot: {x:200,y:118}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [{x:150,y:190,r:16},{x:250,y:190,r:16}], aoe: {x:200,y:145,r:72}, note: "Clear Tears, pop remaining DPS/Mana cooldowns, and beat the strict 4:00 Berserk." }
     ]
   },
-    "Locked Wing (Ravus, Darlissa, Del'lynar, Sonya)": {
-    title: "Tactical Arena Replay — Twin Separation & Interrupts",
+  "Locked Wing (Ravus, Darlissa, Del'lynar, Sonya)": {
+    title: "Tactical Arena Replay — Watchers Key Wing (Layout Pending)",
     stages: [
-      { label: "1. Split Ravus & Darlissa", boss: {x:150,y:120}, mt: {x:140,y:96}, ot: {x:255,y:96}, melee: [{x:138,y:144},{x:155,y:146},{x:248,y:144}], ranged: [{x:125,y:215},{x:175,y:225},{x:225,y:225},{x:275,y:215},{x:200,y:255}], puddles: [{x:255,y:120,r:14}], aoe: null, note: "Separate Ravus (left) & Darlissa (right). Assign kicks on Darlissa's Shadow Volley and decurse rapidly." },
-      { label: "2. Demon Add CC & Focus Burn", boss: {x:150,y:120}, mt: {x:140,y:96}, ot: {x:255,y:96}, melee: [{x:242,y:142},{x:255,y:146},{x:268,y:142}], ranged: [{x:125,y:215},{x:175,y:225},{x:225,y:225},{x:275,y:215},{x:200,y:255}], puddles: [{x:255,y:120,r:14},{x:200,y:85,r:14}], aoe: {x:255,y:120,r:34}, note: "Warlocks Enslave/Banish demon adds; burn Darlissa down first while healers rotate Shadow Protection." }
+      { label: "1. Requires Watchers Rep & Brooch Key", boss: {x:200,y:135}, mt: {x:200,y:108}, ot: {x:226,y:114}, melee: [{x:182,y:160},{x:200,y:164},{x:218,y:160}], ranged: [{x:135,y:215},{x:178,y:225},{x:222,y:225},{x:265,y:215},{x:200,y:255}], puddles: [], aoe: null, note: "Unlocks via The Watchers reputation + Brooch of the Wardens. Stack Shadow & Nature Protection; tactical map will update once kill logs are verified." }
     ]
   }
 };
+
 
 
 let mapBoss = "", mapPlaying = true, mapTime = 0, lastTick = performance.now();
