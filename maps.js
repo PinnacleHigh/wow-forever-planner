@@ -68,11 +68,13 @@ const BOSS_MAPS = {
     ]
   },
   "Ancient of Decay": {
-    title: "Tactical Arena Replay — Clockwise Mushroom Rotation & Mycosis Drop",
+    title: "Tactical Arena Replay — Rotting Breath Swaps & Clockwise Rotation",
     stages: [
-      { label: "1. Wall Face & Raid Stack", boss: {x:200,y:85}, mt: {x:200,y:58}, ot: {x:225,y:64}, melee: [{x:184,y:110},{x:200,y:114},{x:216,y:110}], ranged: [{x:175,y:135},{x:192,y:140},{x:208,y:140},{x:225,y:135},{x:200,y:152}], puddles: [], aoe: {x:200,y:58,r:24}, note: "Face boss North toward wall (swap at 2 Rotting Breath stacks). Stack raid tightly behind boss." },
-      { label: "2. Mycosis Run Left (CCW)", boss: {x:200,y:85}, mt: {x:225,y:64}, ot: {x:200,y:58}, melee: [{x:184,y:110},{x:200,y:114},{x:216,y:110}], ranged: [{x:115,y:135},{x:192,y:140},{x:208,y:140},{x:225,y:135},{x:200,y:152}], puddles: [{x:115,y:135,r:20}], aoe: null, note: "Players with Mycosis run counter-clockwise (left) out of raid stack BEFORE dispeller cleanses puddle." },
-      { label: "3. Putrefaction Clockwise Shift", boss: {x:285,y:125}, mt: {x:305,y:110}, ot: {x:292,y:135}, melee: [{x:262,y:138},{x:274,y:150},{x:288,y:148}], ranged: [{x:242,y:165},{x:255,y:178},{x:270,y:180},{x:282,y:172},{x:262,y:192}], puddles: [{x:115,y:135,r:20},{x:200,y:120,r:26}], aoe: null, note: "Putrefaction spawns toxic mushrooms — entire raid rotates clockwise together as a single unit." }
+      { label: "1. Face Wall & Tight Rear Stack", boss: {x:200,y:85}, mt: {x:200,y:58}, ot: {x:225,y:64}, melee: [{x:184,y:110},{x:200,y:114},{x:216,y:110}], ranged: [{x:175,y:135},{x:192,y:140},{x:208,y:140},{x:225,y:135},{x:200,y:152}], puddles: [], aoe: null, note: "Face Ancient of Decay North toward the outer wall; stack Melee, Ranged & Healers tightly behind the boss." },
+      { label: "2. 2-Stack Rotting Breath Swap", boss: {x:200,y:85}, mt: {x:225,y:64}, ot: {x:200,y:58}, melee: [{x:184,y:110},{x:200,y:114},{x:216,y:110}], ranged: [{x:175,y:135},{x:192,y:140},{x:208,y:140},{x:225,y:135},{x:200,y:152}], puddles: [], aoe: {x:200,y:58,r:26}, note: "OT taunts at 2 stacks of Rotting Breath (cuts healing received by 50%+); mitigate Putrid Strike physical hits." },
+      { label: "3. Mycosis Run Left (CCW) Before Dispel", boss: {x:200,y:85}, mt: {x:225,y:64}, ot: {x:200,y:58}, melee: [{x:184,y:110},{x:200,y:114},{x:216,y:110}], ranged: [{x:108,y:135},{x:192,y:140},{x:208,y:140},{x:225,y:135},{x:200,y:152}], puddles: [{x:108,y:135,r:20}], aoe: {x:108,y:135,r:26}, note: "CRITICAL: Players with Mycosis run counter-clockwise (left) out of the raid stack BEFORE dispellers cleanse the puddle!" },
+      { label: "4. Putrefaction Mushrooms → Rotate Clockwise", boss: {x:285,y:125}, mt: {x:305,y:110}, ot: {x:292,y:135}, melee: [{x:262,y:138},{x:274,y:150},{x:288,y:148}], ranged: [{x:242,y:165},{x:255,y:178},{x:270,y:180},{x:282,y:172},{x:262,y:192}], puddles: [{x:108,y:135,r:20},{x:200,y:115,r:28}], aoe: null, note: "Putrefaction spawns toxic mushrooms on the floor — entire raid rotates clockwise together around the wall." },
+      { label: "5. Continue Perimeter Loop & Cleanse", boss: {x:320,y:205}, mt: {x:342,y:200}, ot: {x:328,y:222}, melee: [{x:292,y:205},{x:296,y:222},{x:310,y:230}], ranged: [{x:265,y:215},{x:275,y:232},{x:288,y:242},{x:302,y:242},{x:280,y:255}], puddles: [{x:108,y:135,r:20},{x:200,y:115,r:28},{x:275,y:155,r:24}], aoe: null, note: "Repeat the cycle around the perimeter: drop Mycosis left (CCW) into old puddles, push boss clockwise (CW)." }
     ]
   },
   "Time-Lost Battalion": {
