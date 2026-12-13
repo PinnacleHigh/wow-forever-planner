@@ -91,10 +91,12 @@ const BOSS_MAPS = {
     ]
   },
   "Sylvestris Dusksong": {
-    title: "Tactical Arena Replay — Stormwraith Swaps & Channeling Heal Add",
+    title: "Tactical Arena Replay — Everlasting Bond Swaps & Heal Add Intercept",
     stages: [
-      { label: "1. Sylvestris & Stormwraith (80%/60%)", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:235,y:108}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:120,y:195},{x:165,y:230},{x:200,y:245},{x:235,y:230},{x:280,y:195}], puddles: [{x:235,y:125,r:15}], aoe: null, note: "Everlasting Bond links Sylvestris & Stormwraith across 80% and 60% HP phase transitions — stay spread for AoE." },
-      { label: "2. Intercept Channeling Heal Add!", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:130,y:175}, melee: [{x:142,y:185},{x:155,y:195},{x:128,y:192}], ranged: [{x:120,y:195},{x:165,y:230},{x:200,y:245},{x:235,y:230},{x:280,y:195}], puddles: [{x:130,y:185,r:16}], aoe: {x:130,y:185,r:32}, note: "#1 Kill Target: Swap immediately to burn the Channeling Heal Add before Sylvestris gets line-of-sight!" }
+      { label: "1. Sylvestris Hold & AoE Spread", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:230,y:105}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:120,y:195},{x:165,y:230},{x:200,y:245},{x:235,y:230},{x:280,y:195}], puddles: [], aoe: null, note: "Hold Sylvestris upper-center; Ranged & Healers stay spread across lower arena for AoE." },
+      { label: "2. 80% HP Swap → Stormwraith Active", boss: {x:200,y:125}, mt: {x:230,y:105}, ot: {x:200,y:98}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:120,y:195},{x:165,y:230},{x:200,y:245},{x:235,y:230},{x:280,y:195}], puddles: [{x:230,y:125,r:16}], aoe: {x:200,y:125,r:42}, note: "Everlasting Bond links both bosses and swaps active form around 80% HP — keep Free Action / Magic Resistance ready." },
+      { label: "3. Intercept Channeling Heal Add!", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:130,y:175}, melee: [{x:142,y:185},{x:155,y:195},{x:128,y:192}], ranged: [{x:120,y:195},{x:165,y:230},{x:200,y:245},{x:235,y:230},{x:280,y:195}], puddles: [{x:130,y:185,r:16}], aoe: {x:130,y:185,r:32}, note: "#1 Kill Target: OT & DPS swap immediately to kill the Channeling Heal Add before Sylvestris gets line-of-sight!" },
+      { label: "4. 60% HP Swap & Final Burn", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:230,y:105}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:120,y:195},{x:165,y:230},{x:200,y:245},{x:235,y:230},{x:280,y:195}], puddles: [], aoe: {x:200,y:125,r:52}, note: "Second Everlasting Bond swap triggers around 60% HP — burn shared health pool down while keeping heal adds dead." }
     ]
   },
   "Old Gloomlurker": {
