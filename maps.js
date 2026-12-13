@@ -156,17 +156,21 @@ const BOSS_MAPS = {
     ]
   },
   "Council of Thorns": {
-    title: "Tactical Arena Replay — Council Separation & Heal Interrupts",
+    title: "Tactical Arena Replay — Council Separation, Interrupts & Kill Order",
     stages: [
-      { label: "1. Split Council & Interrupt Heals", boss: {x:150,y:120}, mt: {x:140,y:96}, ot: {x:255,y:96}, melee: [{x:142,y:144},{x:160,y:146},{x:248,y:144}], ranged: [{x:125,y:210},{x:175,y:225},{x:225,y:225},{x:275,y:210},{x:200,y:255}], puddles: [{x:255,y:120,r:15},{x:200,y:95,r:15}], aoe: null, note: "Assign dedicated interrupt rotations on Tranquility & Regrowth; dispel Thorny Grasp roots rapidly." },
-      { label: "2. Focus Kill Order", boss: {x:150,y:120}, mt: {x:140,y:96}, ot: {x:255,y:96}, melee: [{x:138,y:144},{x:152,y:148},{x:166,y:144}], ranged: [{x:125,y:210},{x:175,y:225},{x:225,y:225},{x:275,y:210},{x:200,y:255}], puddles: [{x:255,y:120,r:15}], aoe: {x:150,y:120,r:34}, note: "Burn primary Council target first to cut raid Nature pressure while multi-dotting casters." }
+      { label: "1. Tank Separation & Multi-Dot", boss: {x:148,y:120}, mt: {x:138,y:96}, ot: {x:255,y:96}, melee: [{x:138,y:144},{x:152,y:148},{x:166,y:144}], ranged: [{x:125,y:210},{x:175,y:225},{x:225,y:225},{x:275,y:210},{x:200,y:255}], puddles: [{x:255,y:120,r:15},{x:200,y:95,r:15}], aoe: null, note: "MT holds #1 Kill Target (left) while OT tanks remaining Council members (right); Warlocks & Shadow Priests multi-dot." },
+      { label: "2. Interrupt Tranquility & Regrowth!", boss: {x:148,y:120}, mt: {x:138,y:96}, ot: {x:255,y:96}, melee: [{x:138,y:144},{x:152,y:148},{x:248,y:144}], ranged: [{x:125,y:210},{x:175,y:225},{x:225,y:225},{x:275,y:210},{x:200,y:255}], puddles: [{x:255,y:120,r:15},{x:200,y:95,r:15}], aoe: {x:255,y:120,r:32}, note: "CRITICAL: Assigned kickers (Rogues, Warriors, Shamans, Mages) interrupt every Tranquility & Regrowth cast immediately!" },
+      { label: "3. Dispel Thorny Grasp Roots", boss: {x:148,y:120}, mt: {x:138,y:96}, ot: {x:255,y:96}, melee: [{x:138,y:144},{x:152,y:148},{x:166,y:144}], ranged: [{x:125,y:210},{x:175,y:225},{x:225,y:225},{x:275,y:210},{x:200,y:255}], puddles: [{x:175,y:225,r:16},{x:275,y:210,r:16}], aoe: null, note: "Healers rapidly dispel Thorny Grasp roots & Nature DoTs while keeping Greater Nature Protection active." },
+      { label: "4. Collapse & Burn Remaining Council", boss: {x:255,y:120}, mt: {x:242,y:96}, ot: {x:268,y:96}, melee: [{x:240,y:144},{x:255,y:148},{x:270,y:144}], ranged: [{x:125,y:210},{x:175,y:225},{x:225,y:225},{x:275,y:210},{x:200,y:255}], puddles: [{x:200,y:95,r:15}], aoe: {x:255,y:120,r:40}, note: "Once Kill Target #1 drops, collapse onto Target #2 and finish the final Council member." }
     ]
   },
   "Nythus the Dreambound": {
-    title: "Tactical Arena Replay — Dream Fog Dispels & Shadow Burst",
+    title: "Tactical Arena Replay — Dream Fog Dispels & Shadow Burst Mitigation",
     stages: [
-      { label: "1. Spread & Shadow Mitigation", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:226,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:115,y:195},{x:160,y:230},{x:200,y:245},{x:240,y:230},{x:285,y:195}], puddles: [], aoe: null, note: "Hold Nythus steady; spread ranged/healers with Shadow Protection active." },
-      { label: "2. Dream Fog Sleep & Shadow Burst", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:226,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:115,y:195},{x:160,y:230},{x:200,y:245},{x:240,y:230},{x:285,y:195}], puddles: [{x:160,y:230,r:22},{x:240,y:230,r:22}], aoe: {x:200,y:125,r:56}, note: "Healers rapidly dispel Dream Fog / Nightmare sleeps and top the raid through Shadow Burst." }
+      { label: "1. Center Hold & Shadow Spread", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:226,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:115,y:195},{x:160,y:230},{x:200,y:245},{x:240,y:230},{x:285,y:195}], puddles: [], aoe: null, note: "Anchor Nythus upper-center; spread ranged/healers across the lower arena with Greater Shadow Protection active." },
+      { label: "2. Shadow Burst Tank & Splash Hit", boss: {x:200,y:125}, mt: {x:226,y:104}, ot: {x:200,y:98}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:115,y:195},{x:160,y:230},{x:200,y:245},{x:240,y:230},{x:285,y:195}], puddles: [], aoe: {x:200,y:115,r:46}, note: "Rotate tank defensive cooldowns and pre-shield melee/tanks through heavy Shadow Burst damage." },
+      { label: "3. Dream Fog & Nightmare Sleeps (Dispel!)", boss: {x:200,y:125}, mt: {x:226,y:104}, ot: {x:200,y:98}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:105,y:185},{x:160,y:230},{x:200,y:255},{x:240,y:230},{x:295,y:185}], puddles: [{x:160,y:230,r:22},{x:240,y:230,r:22}], aoe: {x:200,y:145,r:68}, note: "CRITICAL: Healers immediately magic-dispel Dream Fog / Nightmare sleeps on healers & DPS while stepping out of fog zones." },
+      { label: "4. Stabilize & Burn Down", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:226,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:115,y:195},{x:160,y:230},{x:200,y:245},{x:240,y:230},{x:285,y:195}], puddles: [], aoe: null, note: "Keep Shadow Protection & Restorative Potions rolling and burn Nythus down cleanly." }
     ]
   },
   "The Wild King (Final Boss)": {
