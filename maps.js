@@ -32,6 +32,14 @@ const BOSS_MAPS = {
       { label: "2. 30% HP: #1 Fire Totem", boss: {x:200,y:145}, mt: {x:200,y:120}, ot: {x:235,y:155}, melee: [{x:152,y:115},{x:162,y:126},{x:145,y:132}], ranged: [{x:125,y:195},{x:175,y:225},{x:225,y:225},{x:275,y:195},{x:200,y:255}], puddles: [{x:145,y:115,r:16},{x:255,y:115,r:16},{x:145,y:185,r:16},{x:255,y:185,r:16}], aoe: {x:145,y:115,r:28}, note: "At 30% HP Totemic Resurgence spawns all 4: Burn #1 Fire Totem (top-left) first to stop Flame Nova!" },
       { label: "3. #2 Wind → #3 Water → #4 Earth", boss: {x:200,y:145}, mt: {x:200,y:120}, ot: {x:248,y:178}, melee: [{x:242,y:118},{x:258,y:128},{x:265,y:115}], ranged: [{x:125,y:195},{x:175,y:225},{x:225,y:225},{x:275,y:195},{x:200,y:255}], puddles: [{x:255,y:115,r:16},{x:145,y:185,r:16},{x:255,y:185,r:16}], aoe: {x:255,y:115,r:28}, note: "Swap #2 Wind Totem (stops Furious Assault), break #3 Water bubble if healer trapped, OT grabs #4 Earth Rumblers." }
     ]
+  },
+    "Well of Sorrow": {
+    title: "Tactical Arena Replay — Wide Spread & Corrupted Tears (4:00 Enrage)",
+    stages: [
+      { label: "1. Wide Raid Spread", boss: {x:200,y:145}, mt: {x:200,y:118}, ot: {x:224,y:122}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [], aoe: null, note: "Spread around Well of Sorrow to minimize splash; burn hard from pull against the 4:00 enrage." },
+      { label: "2. Corrupted Tears Spawn", boss: {x:200,y:145}, mt: {x:200,y:118}, ot: {x:140,y:155}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [{x:135,y:155,r:16},{x:265,y:155,r:16}], aoe: {x:200,y:145,r:48}, note: "Ranged swap to destroy Corrupted Tears quickly while tanks/healers mitigate Hydraulic Press & Power Overwhelming." },
+      { label: "3. High-Stack Final Burn", boss: {x:200,y:145}, mt: {x:224,y:122}, ot: {x:200,y:118}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [], aoe: {x:200,y:145,r:68}, note: "Pop remaining offensive cooldowns, Spellblasting/Frenzy pots, and Mana Runes to beat the 4:00 Berserk." }
+    ]
   }
 };
 
