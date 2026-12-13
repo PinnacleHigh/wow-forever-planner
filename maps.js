@@ -45,6 +45,51 @@ const BOSS_MAPS = {
     stages: [
       { label: "1. Requires Watchers Rep & Brooch Key", boss: {x:200,y:135}, mt: {x:200,y:108}, ot: {x:226,y:114}, melee: [{x:182,y:160},{x:200,y:164},{x:218,y:160}], ranged: [{x:135,y:215},{x:178,y:225},{x:222,y:225},{x:265,y:215},{x:200,y:255}], puddles: [], aoe: null, note: "Unlocks via The Watchers reputation + Brooch of the Wardens. Stack Shadow & Nature Protection; tactical map will update once kill logs are verified." }
     ]
+  },
+    "Bandalar": {
+    title: "Tactical Arena Replay — Wild Slash Cone, Heaven's Wrath & Treants",
+    stages: [
+      { label: "1. Frontal Wild Slash Hold", boss: {x:200,y:105}, mt: {x:200,y:78}, ot: {x:230,y:85}, melee: [{x:184,y:130},{x:200,y:134},{x:216,y:130}], ranged: [{x:135,y:205},{x:178,y:215},{x:222,y:215},{x:265,y:205},{x:200,y:245}], puddles: [], aoe: {x:200,y:78,r:26}, note: "Face Bandalar North away from raid for Wild Slash frontal cleave; watch Thorns Aura reflection on melee." },
+      { label: "2. Heaven's Wrath 10-Yd Spread", boss: {x:200,y:105}, mt: {x:200,y:78}, ot: {x:230,y:85}, melee: [{x:162,y:132},{x:200,y:142},{x:238,y:132}], ranged: [{x:100,y:175},{x:140,y:245},{x:200,y:268},{x:260,y:245},{x:300,y:175}], puddles: [], aoe: {x:140,y:245,r:28}, note: "Marked players spread 10+ yds apart before Heaven's Wrath detonates so circles never overlap." },
+      { label: "3. Force of Nature Treants", boss: {x:200,y:105}, mt: {x:200,y:78}, ot: {x:252,y:125}, melee: [{x:225,y:128},{x:240,y:138},{x:210,y:134}], ranged: [{x:135,y:205},{x:178,y:215},{x:222,y:215},{x:265,y:205},{x:200,y:245}], puddles: [{x:252,y:115,r:14},{x:268,y:132,r:14}], aoe: null, note: "Off-tank grabs Force of Nature Treants cleanly for controlled AoE cleave (mind Thorns damage)." }
+    ]
+  },
+  "Ancient of Decay": {
+    title: "Tactical Arena Replay — Clockwise Mushroom Rotation & Mycosis Drop",
+    stages: [
+      { label: "1. Wall Face & Raid Stack", boss: {x:200,y:85}, mt: {x:200,y:58}, ot: {x:225,y:64}, melee: [{x:184,y:110},{x:200,y:114},{x:216,y:110}], ranged: [{x:175,y:135},{x:192,y:140},{x:208,y:140},{x:225,y:135},{x:200,y:152}], puddles: [], aoe: {x:200,y:58,r:24}, note: "Face boss North toward wall (swap at 2 Rotting Breath stacks). Stack raid tightly behind boss." },
+      { label: "2. Mycosis Run Left (CCW)", boss: {x:200,y:85}, mt: {x:225,y:64}, ot: {x:200,y:58}, melee: [{x:184,y:110},{x:200,y:114},{x:216,y:110}], ranged: [{x:115,y:135},{x:192,y:140},{x:208,y:140},{x:225,y:135},{x:200,y:152}], puddles: [{x:115,y:135,r:20}], aoe: null, note: "Players with Mycosis run counter-clockwise (left) out of raid stack BEFORE dispeller cleanses puddle." },
+      { label: "3. Putrefaction Clockwise Shift", boss: {x:285,y:125}, mt: {x:305,y:110}, ot: {x:292,y:135}, melee: [{x:262,y:138},{x:274,y:150},{x:288,y:148}], ranged: [{x:242,y:165},{x:255,y:178},{x:270,y:180},{x:282,y:172},{x:262,y:192}], puddles: [{x:115,y:135,r:20},{x:200,y:120,r:26}], aoe: null, note: "Putrefaction spawns toxic mushrooms — entire raid rotates clockwise together as a single unit." }
+    ]
+  },
+  "Time-Lost Battalion": {
+    title: "Tactical Arena Replay — 50%/35% Boss Swaps & Mechanics",
+    stages: [
+      { label: "1. Vaelorian (Chaos Brand Edge)", boss: {x:200,y:120}, mt: {x:295,y:85}, ot: {x:225,y:105}, melee: [{x:184,y:145},{x:200,y:148},{x:216,y:145}], ranged: [{x:135,y:210},{x:178,y:222},{x:222,y:222},{x:265,y:210},{x:200,y:250}], puddles: [{x:265,y:75,r:14},{x:295,y:85,r:14}], aoe: null, note: "Tank runs Chaos Brand along room edge. Basaltus enters at 50% HP; Vaelorian exits at 35% HP." },
+      { label: "2. Basaltus (Dodge Boulder)", boss: {x:200,y:120}, mt: {x:200,y:92}, ot: {x:235,y:105}, melee: [{x:184,y:145},{x:200,y:148},{x:216,y:145}], ranged: [{x:110,y:195},{x:145,y:245},{x:255,y:245},{x:290,y:195},{x:200,y:265}], puddles: [{x:200,y:195,r:18}], aoe: {x:200,y:220,r:26}, note: "OT grabs Basaltus immediately at 50% (one-shots healers). Sidestep Boulder Toss line; Astraea enters at 50%." },
+      { label: "3. Astraea (<2 Phasic Rend)", boss: {x:200,y:120}, mt: {x:225,y:96}, ot: {x:192,y:94}, melee: [{x:184,y:145},{x:200,y:148},{x:216,y:145}], ranged: [{x:125,y:205},{x:175,y:220},{x:225,y:220},{x:275,y:205},{x:200,y:250}], puddles: [{x:280,y:205,r:18}], aoe: {x:200,y:120,r:48}, note: "Taunt swap Astraea BEFORE 2 stacks of Phasic Rend; burst Prismatic Aegis shield; run out with Arcane Bloom." }
+    ]
+  },
+  "Sylvestris Dusksong": {
+    title: "Tactical Arena Replay — Everlasting Bond & Channeling Add",
+    stages: [
+      { label: "1. Spread & Phase Swaps (80%/60%)", boss: {x:200,y:130}, mt: {x:200,y:102}, ot: {x:225,y:108}, melee: [{x:182,y:155},{x:200,y:160},{x:218,y:155}], ranged: [{x:120,y:195},{x:165,y:230},{x:200,y:245},{x:235,y:230},{x:280,y:195}], puddles: [], aoe: null, note: "Stay spread for AoE across Everlasting Bond swaps (Sylvestris ↔ Stormwraith at ~80% and ~60% HP)." },
+      { label: "2. Kill Channeling Add Fast", boss: {x:200,y:130}, mt: {x:200,y:102}, ot: {x:140,y:165}, melee: [{x:145,y:178},{x:155,y:190},{x:135,y:188}], ranged: [{x:120,y:195},{x:165,y:230},{x:200,y:245},{x:235,y:230},{x:280,y:195}], puddles: [{x:140,y:178,r:16}], aoe: {x:140,y:178,r:30}, note: "#1 Priority: Burn the channeling add before Sylvestris gets line-of-sight or the boss heals rapidly." }
+    ]
+  },
+  "Old Gloomlurker": {
+    title: "Tactical Arena Replay — Acid Pool Kiting & Mist-Forgotten Horrors",
+    stages: [
+      { label: "1. Kite Out of Acid Pools", boss: {x:165,y:115}, mt: {x:150,y:92}, ot: {x:185,y:95}, melee: [{x:155,y:140},{x:172,y:144},{x:188,y:138}], ranged: [{x:125,y:205},{x:175,y:220},{x:225,y:220},{x:275,y:205},{x:200,y:250}], puddles: [{x:220,y:125,r:24}], aoe: null, note: "Drag Old Gloomlurker out of green Acid Spray / Spore puddles and cleanse Nature/Poison DoTs." },
+      { label: "2. Burn Mist-Forgotten Horrors (<20s)", boss: {x:165,y:115}, mt: {x:150,y:92}, ot: {x:255,y:140}, melee: [{x:242,y:145},{x:258,y:152},{x:268,y:140}], ranged: [{x:125,y:205},{x:175,y:220},{x:225,y:220},{x:275,y:205},{x:200,y:250}], puddles: [{x:220,y:125,r:24},{x:255,y:140,r:16}], aoe: {x:255,y:140,r:36}, note: "#1 Priority: Mist-Forgotten Horrors hit the entire raid at any range — kill within 20 seconds!" }
+    ]
+  },
+  "Gharalis the Abyssal": {
+    title: "Tactical Arena Replay — Boiling Scream Mitigation & Void Zones",
+    stages: [
+      { label: "1. Center Hold & Raid Spread", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:225,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:125,y:205},{x:175,y:220},{x:225,y:220},{x:275,y:205},{x:200,y:250}], puddles: [], aoe: null, note: "Hold Gharalis steady; spread ranged/healers and pre-pop Nature Protection." },
+      { label: "2. Boiling Scream & Abyssal Zones", boss: {x:175,y:135}, mt: {x:162,y:112}, ot: {x:192,y:112}, melee: [{x:162,y:160},{x:180,y:164},{x:196,y:158}], ranged: [{x:115,y:215},{x:170,y:235},{x:230,y:235},{x:285,y:215},{x:200,y:260}], puddles: [{x:235,y:135,r:24}], aoe: {x:175,y:135,r:62}, note: "Rotate tank/healer cooldowns through Boiling Scream burst + ticks and step out of creeping abyssal puddles." }
+    ]
   }
 };
 
