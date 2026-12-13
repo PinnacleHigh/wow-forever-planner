@@ -43,11 +43,12 @@ const BOSS_MAPS = {
     ]
   },
   "Well of Sorrow": {
-    title: "Tactical Arena Replay — Wide Spread & Corrupted Tears (4:00 Enrage)",
+    title: "Tactical Arena Replay — Wide Spread, Corrupted Tears & 4:00 Enrage",
     stages: [
-      { label: "1. Wide Raid Spread", boss: {x:200,y:145}, mt: {x:200,y:118}, ot: {x:224,y:122}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [], aoe: {x:200,y:145,r:36}, note: "Spread around Well of Sorrow to avoid splash; burn hard from pull against the 4:00 enrage." },
-      { label: "2. Corrupted Tears Wave", boss: {x:200,y:145}, mt: {x:200,y:118}, ot: {x:140,y:155}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [{x:135,y:155,r:16},{x:265,y:155,r:16}], aoe: {x:200,y:145,r:54}, note: "Swap to burn Corrupted Tears adds immediately while Power Overwhelming stacks ramp up." },
-      { label: "3. High-Stack Burn (<4:00)", boss: {x:200,y:145}, mt: {x:224,y:122}, ot: {x:200,y:118}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [{x:150,y:190,r:16},{x:250,y:190,r:16}], aoe: {x:200,y:145,r:72}, note: "Clear Tears, pop remaining DPS/Mana cooldowns, and beat the strict 4:00 Berserk." }
+      { label: "1. Wide Raid Spread & Full Pull Cooldowns", boss: {x:200,y:145}, mt: {x:200,y:118}, ot: {x:224,y:122}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [], aoe: {x:200,y:145,r:32}, note: "Spread widely around Well of Sorrow to avoid splash; pop offensive cooldowns on pull against the 4:00 hard enrage." },
+      { label: "2. Hydraulic Press & Power Overwhelming", boss: {x:200,y:145}, mt: {x:224,y:122}, ot: {x:200,y:118}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [], aoe: {x:200,y:145,r:46}, note: "Mitigate heavy Frost Hydraulic Press hits on tank/melee; swap tanks if Power Overwhelming stacks spike." },
+      { label: "3. Corrupted Tears Wave (Switch & Burn!)", boss: {x:200,y:145}, mt: {x:200,y:118}, ot: {x:140,y:155}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [{x:135,y:155,r:16},{x:265,y:155,r:16}], aoe: {x:200,y:145,r:58}, note: "Ranged swap immediately to destroy spawned Corrupted Tears adds so Sorrow Pulse AoE doesn't overwhelm healers." },
+      { label: "4. High-Stack Final Burn (Beat 4:00 Enrage)", boss: {x:200,y:145}, mt: {x:224,y:122}, ot: {x:200,y:118}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [{x:150,y:190,r:16},{x:250,y:190,r:16}], aoe: {x:200,y:145,r:74}, note: "Pop Greater Frost Protection, Spellblasting/Frenzy pots, and Demonic Runes to finish the boss before 4:00 Berserk." }
     ]
   },
   "Locked Wing (Ravus, Darlissa, Del'lynar, Sonya)": {
