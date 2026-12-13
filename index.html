@@ -227,6 +227,7 @@ function render() {
           `).join("")}
         </div>
       ` : ""}
+      ${typeof renderBossMap === "function" ? renderBossMap(boss.name) : ""}
       ${resistMsg ? `<div class="alert-box alert-resist">⚠ ${state.cls} (${state.spec}) Warning: ${resistMsg}</div>` : ""}
       ${state.role === "Tank" ? `<div class="alert-box alert-tank">🛡 Tank Swap / Threshold: ${boss.tankSwap}</div>` : ""}
       <div class="boss-grid">
@@ -274,5 +275,6 @@ function render() {
 }
 render();
 </script>
+    <script src="maps.js"></script>
 </body>
 </html>
