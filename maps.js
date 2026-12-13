@@ -3,7 +3,7 @@ const BOSS_MAPS = {
     title: "Tactical Arena Replay — 3-Min Perimeter Rotation",
     stages: [
       { label: "0:00 Pull (12:00)", boss: {x:200,y:34}, mt: {x:188,y:20}, ot: {x:212,y:20}, melee: [{x:182,y:58},{x:200,y:62},{x:218,y:58}], ranged: [{x:145,y:115},{x:200,y:125},{x:255,y:115},{x:175,y:155},{x:225,y:155}], puddles: [], aoe: null, note: "Anchor Chillhowl at 12:00 wall. Ranged/Healers spread 5+ yds in center." },
-      { label: "0:45 Smash #1 (Run Out!)", boss: {x:200,y:34}, mt: {x:145,y:76}, ot: {x:255,y:76}, melee: [{x:162,y:102},{x:200,y:110},{x:238,y:102}], ranged: [{x:135,y:135},{x:195,y:145},{x:255,y:135},{x:165,y:180},{x:225,y:180}], puddles: [], aoe: {x:200,y:46,r:62}, note: "Frigid Squall pulls inward → Tanks & Melee run past 20-yd red ring before Furious Smash lands!" },
+      { label: "0:45 Smash #1 (Run Out!)", boss: {x:200,y:34}, mt: {x:142,y:80}, ot: {x:258,y:80}, melee: [{x:160,y:106},{x:200,y:114},{x:240,y:106}], ranged: [{x:135,y:135},{x:195,y:145},{x:255,y:135},{x:165,y:180},{x:225,y:180}], puddles: [], aoe: {x:200,y:46,r:62}, note: "Frigid Squall pulls inward → Tanks & Melee run past 20-yd red ring before Furious Smash lands!" },
       { label: "0:55 Drag → 2:00", boss: {x:295,y:86}, mt: {x:310,y:74}, ot: {x:282,y:68}, melee: [{x:268,y:92},{x:276,y:106},{x:292,y:108}], ranged: [{x:140,y:125},{x:195,y:135},{x:240,y:145},{x:165,y:165},{x:215,y:170}], puddles: [{x:200,y:46,r:36}], aoe: null, note: "Puddle #1 stays at 12:00. Tank drags Chillhowl clockwise to 2:00; Melee re-engages." },
       { label: "1:45 Smash #2 → 4:00", boss: {x:342,y:180}, mt: {x:356,y:172}, ot: {x:354,y:194}, melee: [{x:318,y:162},{x:316,y:180},{x:320,y:198}], ranged: [{x:125,y:115},{x:175,y:130},{x:225,y:150},{x:145,y:160},{x:195,y:175}], puddles: [{x:200,y:46,r:36},{x:285,y:78,r:36}], aoe: {x:285,y:78,r:62}, note: "Smash #2 drops Puddle #2 at 2:00. Drag boss to 4:00; Ranged/Healers shift left toward 7–9:00." },
       { label: "3:00+ Smash #3 → 6:00", boss: {x:280,y:272}, mt: {x:294,y:284}, ot: {x:266,y:286}, melee: [{x:262,y:246},{x:280,y:242},{x:296,y:248}], ranged: [{x:110,y:95},{x:155,y:110},{x:120,y:145},{x:165,y:150},{x:140,y:185}], puddles: [{x:200,y:46,r:36},{x:285,y:78,r:36},{x:338,y:175,r:36}], aoe: {x:338,y:175,r:62}, note: "Half the rim is iced (12:00–4:00). Hold boss at 6:00 pushing toward open 8–10:00 side." }
@@ -12,11 +12,13 @@ const BOSS_MAPS = {
 };
 
 let mapBoss = "", mapPlaying = true, mapTime = 0, lastTick = performance.now();
-const STAGE_MS = 2200;
+const STAGE_MS = 2400;
 
 function setMapStage(idx, pause) {
   if (pause) mapPlaying = false;
   mapTime = idx * STAGE_MS;
+  const btn = document.getElementById("map-play-btn");
+  if (btn) btn.textContent = mapPlaying ? "⏸ Pause" : "▶ Play Loop";
   drawFrame(idx, idx, 0);
 }
 
@@ -34,7 +36,7 @@ function drawFrame(i0, i1, rawT) {
   const m = BOSS_MAPS[mapBoss];
   if (!m || !document.getElementById("tactical-svg")) return;
   const s0 = m.stages[i0], s1 = m.stages[i1];
-  const t = ease(Math.min(1, rawT * 1.6));
+  const t = ease(Math.min(1, rawT * 1.45));
 
   const setPos = (id, p0, p1) => {
     const el = document.getElementById(id);
@@ -50,12 +52,18 @@ function drawFrame(i0, i1, rawT) {
   const activeIdx = rawT > 0.35 ? i1 : i0;
 
   const pLayer = document.getElementById("m-puddles");
-  if (pLayer) pLayer.innerHTML = cur.puddles.map(p => `<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.5"/>`).join("");
+  if (pLayer) {
+    pLayer.innerHTML = s1.puddles.map((p, idx) => {
+      const isNew = idx >= s0.puddles.length;
+      const scale = isNew ? Math.min(1, rawT * 1.8) : 1;
+      return `<circle cx="${p.x}" cy="${p.y}" r="${(p.r * scale).toFixed(1)}" fill="rgba(56,189,248,0.24)" stroke="#38bdf8" stroke-width="1.5"/>`;
+    }).join("");
+  }
 
   const aLayer = document.getElementById("m-aoe");
   if (aLayer) {
     if (cur.aoe) {
-      const pulseR = cur.aoe.r * (0.75 + 0.25 * Math.sin(rawT * Math.PI * 3));
+      const pulseR = cur.aoe.r * (0.72 + 0.28 * Math.sin(rawT * Math.PI * 3));
       aLayer.innerHTML = `<circle cx="${cur.aoe.x}" cy="${cur.aoe.y}" r="${pulseR.toFixed(1)}" fill="rgba(239,68,68,0.22)" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 3"/>`;
     } else {
       aLayer.innerHTML = "";
