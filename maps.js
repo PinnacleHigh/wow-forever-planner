@@ -128,11 +128,13 @@ const BOSS_MAPS = {
     ]
   },
   "Anara Chillwind": {
-    title: "Tactical Arena Replay — 20-Yd Tank Dispel Run-Out & Starfall",
+    title: "Tactical Arena Replay — 20-Yd Tank Dispel Run-Out, Singularity & Starfall",
     stages: [
-      { label: "1. Center Hold & Raid Spread", boss: {x:200,y:135}, mt: {x:200,y:108}, ot: {x:226,y:114}, melee: [{x:182,y:160},{x:200,y:164},{x:218,y:160}], ranged: [{x:115,y:185},{x:155,y:235},{x:200,y:250},{x:245,y:235},{x:285,y:185}], puddles: [], aoe: null, note: "Hold Anara center; Ranged & Healers spread out across the lower arena for Starfall & Singularity." },
-      { label: "2. Tank Mark: Run 20 Yds Out!", boss: {x:200,y:135}, mt: {x:226,y:114}, ot: {x:105,y:75}, melee: [{x:182,y:160},{x:200,y:164},{x:218,y:160}], ranged: [{x:115,y:185},{x:155,y:235},{x:200,y:250},{x:245,y:235},{x:285,y:185}], puddles: [], aoe: {x:105,y:75,r:34}, note: "IMMEDIATE taunt swap on Lunar/Umbral Mark — debuffed tank runs 20+ yds clear BEFORE dispel!" },
-      { label: "3. Starfall & Singularity Dodge", boss: {x:200,y:135}, mt: {x:200,y:108}, ot: {x:226,y:114}, melee: [{x:182,y:160},{x:200,y:164},{x:218,y:160}], ranged: [{x:100,y:165},{x:145,y:245},{x:200,y:262},{x:255,y:245},{x:300,y:165}], puddles: [{x:155,y:195,r:18},{x:245,y:195,r:18}], aoe: {x:200,y:135,r:56}, note: "Move out of Lunar Fire ground patches and stay spread during Starfall / Singularity." }
+      { label: "1. Center Hold & Lower Arena Spread", boss: {x:200,y:135}, mt: {x:200,y:108}, ot: {x:226,y:114}, melee: [{x:182,y:160},{x:200,y:164},{x:218,y:160}], ranged: [{x:115,y:185},{x:155,y:235},{x:200,y:250},{x:245,y:235},{x:285,y:185}], puddles: [], aoe: null, note: "Anchor Anara center; Ranged & Healers spread out across the lower arena to minimize splash." },
+      { label: "2. Tank Mark: Taunt Swap & Run 20 Yds!", boss: {x:200,y:135}, mt: {x:226,y:114}, ot: {x:98,y:68}, melee: [{x:182,y:160},{x:200,y:164},{x:218,y:160}], ranged: [{x:115,y:185},{x:155,y:235},{x:200,y:250},{x:245,y:235},{x:285,y:185}], puddles: [], aoe: {x:98,y:68,r:36}, note: "CRITICAL: Immediate taunt swap when tank gets Lunar/Umbral Mark — debuffed tank runs 20+ yds clear BEFORE dispel!" },
+      { label: "3. Lunar Fire & Venting Dodge", boss: {x:200,y:135}, mt: {x:226,y:114}, ot: {x:200,y:108}, melee: [{x:182,y:160},{x:200,y:164},{x:218,y:160}], ranged: [{x:100,y:165},{x:142,y:248},{x:200,y:265},{x:258,y:248},{x:300,y:165}], puddles: [{x:155,y:205,r:20},{x:245,y:205,r:20}], aoe: null, note: "Step out of targeted Lunar Fire patches immediately and heal through Lunar Venting pulses." },
+      { label: "4. Singularity Pull → Spread Out", boss: {x:200,y:135}, mt: {x:226,y:114}, ot: {x:200,y:108}, melee: [{x:182,y:160},{x:200,y:164},{x:218,y:160}], ranged: [{x:145,y:175},{x:172,y:198},{x:200,y:205},{x:228,y:198},{x:255,y:175}], puddles: [{x:155,y:205,r:20},{x:245,y:205,r:20}], aoe: {x:200,y:135,r:52}, note: "Singularity pulls players inward before detonating — run outward immediately after the gravity pull." },
+      { label: "5. Starfall Bombardment & Burn", boss: {x:200,y:135}, mt: {x:200,y:108}, ot: {x:226,y:114}, melee: [{x:182,y:160},{x:200,y:164},{x:218,y:160}], ranged: [{x:105,y:175},{x:150,y:242},{x:200,y:258},{x:250,y:242},{x:295,y:175}], puddles: [], aoe: {x:200,y:165,r:78}, note: "Maintain spread and rotate Arcane/Frost Protection Potions + raid heals during Starfall bombardment." }
     ]
   },
   "Elder Minderel": {
