@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WoW: Forever — Raid Prep & Boss Guide</title>
+<style>
+  :root {
+    --bg: #0b0e14; --panel: #131823; --panel-2: #19202e; --border: #273145;
+    --text: #e6ebf5; --muted: #8b98b2; --accent: #f5b942; --danger: #ef4444;
+    --warn: #f59e0b; --ok: #10b981;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.45; padding: 16px; }
+  .container { max-width: 1120px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .title-wrap h1 { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
+  .title-wrap p { font-size: 0.8rem; color: var(--muted); }
+  .page-tabs { display: flex; gap: 8px; }
+  .page-tab { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+  .page-tab.active { background: var(--accent); color: #111; border-color: var(--accent); }
+  .selector-box { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 16px; }
+  .class-row { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+  @media (max-width: 780px) { .class-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .class-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); cursor: pointer; font-weight: 700; font-size: 0.78rem; }
+  .class-btn.active { border-width: 2px; background: #1f283a; }
+  .sub-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .spec-row, .role-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+  .pill.active { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 800; }
+  .pill.disabled { background: #090b10; color: #3a4254; border-color: #161b26; text-decoration: line-through; cursor: not-allowed; opacity: 0.55; }
+  .prep-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .reset-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--muted); font-size: 0.8rem; cursor: pointer; }
+  .rule-note { font-size: 0.78rem; color: var(--muted); background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin-bottom: 14px; }
+  .cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 820px) { .cat-grid { grid-template-columns: 1fr; } }
+  .cat-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .cat-card h3 { font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .item-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 8px; background: var(--panel-2); border: 1px solid transparent; margin-bottom: 8px; cursor: pointer; }
+  .item-row.checked { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.4); }
+  .item-info { display: flex; flex-direction: column; }
+  .item-name { font-size: 0.86rem; font-weight: 600; }
+  .item-row.checked .item-name { text-decoration: line-through; color: var(--muted); }
+  .item-qty { font-size: 0.75rem; color: var(--accent); font-weight: 700; }
+  .switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; background: #2a3449; border-radius: 999px; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+  .item-row.checked .switch { background: var(--ok); }
+  .item-row.checked .switch::after { transform: translateX(18px); }
+  .cta-wrap { display: flex; justify-content: flex-end; margin-top: 16px; }
+  .ready-btn { padding: 11px 22px; border-radius: 10px; border: none; background: var(--ok); color: #062117; font-weight: 800; font-size: 0.95rem; cursor: pointer; }
+  .raid-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+  .raid-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select.boss-select { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--accent); background: var(--panel-2); color: var(--text); font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+  .sub-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .sub-pill { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+  .sub-pill.active { border-color: var(--accent); background: #232b3d; }
+  .tag-boss { color: #f87171; font-size: 0.7rem; margin-right: 4px; }
+  .tag-add { color: #60a5fa; font-size: 0.7rem; margin-right: 4px; }
+  .alert-box { border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; font-size: 0.86rem; font-weight: 700; }
+  .alert-resist { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.5); color: #fca5a5; }
+  .alert-tank { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.5); color: #fcd34d; }
+  .boss-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 820px) { .boss-grid { grid-template-columns: 1fr; } }
+  .boss-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .boss-card h3 { font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); margin-bottom: 8px; }
+  .badge-best { display: inline-block; padding: 4px 10px; border-radius: 6px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px; }
+  .pot-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .pot-pill { padding: 5px 10px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--border); font-size: 0.8rem; font-weight: 600; }
+  ul.clean-list { padding-left: 18px; }
+  ul.clean-list li { margin-bottom: 6px; font-size: 0.85rem; }
+  .ability-row { padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 0.84rem; }
+  .ability-row:last-child { border-bottom: none; }
+  .ability-name { color: var(--accent); font-weight: 700; }
+  .hotfix-wrap { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .hotfix-toggle { background: var(--panel); border: 1px solid var(--border); color: var(--muted); padding: 7px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+  .hotfix-body { margin-top: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 0.82rem; color: var(--muted); }
+  .hotfix-body h4 { color: var(--text); margin: 8px 0 4px; }
+</style>
+</head>
+<body>
+<div class="container" id="app"></div>
+<script src="classes.js"></script>
+<script src="raids.js"></script>
+<script>
+const ALL_ROLES = ["Tank", "Healer", "Melee DPS", "Physical Ranged", "Caster DPS"];
+const STORAGE_KEY = "wow_forever_planner_v1";
+let state = { page: "prep", cls: "Warrior", spec: "Fury", role: "Melee DPS", tier: "best", raid: "The Barrow Deeps", bossIdx: 0, subIdx: 0, hotfixOpen: false, checked: {} };
+
+try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (saved && typeof saved === "object") state = { ...state, ...saved }; } catch (e) {}
+function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+function selectClass(cls) {
+  state.cls = cls;
+  const specNames = Object.keys(CLASSES[cls].specs);
+  if (!specNames.includes(state.spec)) state.spec = specNames[0];
+  if (!CLASSES[cls].roles.includes(state.role)) state.role = CLASSES[cls].specs[state.spec].defaultRole;
+  save(); render();
+}
+
+function selectSpec(spec) {
+  state.spec = spec;
+  const def = CLASSES[state.cls].specs[spec].defaultRole;
+  if (CLASSES[state.cls].roles.includes(def)) state.role = def;
+  save(); render();
+}
+
+function selectRole(role) {
+  if (!CLASSES[state.cls].roles.includes(role)) return;
+  state.role = role; save(); render();
+}
+
+function toggleCheck(key) { state.checked[key] = !state.checked[key]; save(); render(); }
+function resetToggles() {
+  const prefix = `${state.cls}|${state.spec}|${state.tier}|`;
+  Object.keys(state.checked).forEach(k => { if (k.startsWith(prefix)) delete state.checked[k]; });
+  save(); render();
+}
+
+function getResistWarning(boss, cls, spec) {
+  if (!boss.resists) return null;
+  return boss.resists[`${cls}:${spec}`] || boss.resists[`${cls}:*`] || null;
+}
+
+function render() {
+  const app = document.getElementById("app");
+  if (typeof CLASSES === "undefined" || typeof RAIDS === "undefined") {
+    app.innerHTML = "<p style='color:#fca5a5;padding:20px'>Make sure <b>classes.js</b> and <b>raids.js</b> are in the same folder as <b>index.html</b>.</p>";
+    return;
+  }
+  const cObj = CLASSES[state.cls];
+  const sObj = cObj.specs[state.spec];
+  const raidBosses = RAIDS[state.raid];
+  if (state.bossIdx >= raidBosses.length) state.bossIdx = 0;
+  const boss = raidBosses[state.bossIdx];
+  if (state.subIdx >= boss.subs.length) state.subIdx = 0;
+  const sub = boss.subs[state.subIdx];
+  const resistMsg = getResistWarning(boss, state.cls, state.spec);
+
+  app.innerHTML = `
+    <header>
+      <div class="title-wrap">
+        <h1>WoW: Forever — Raid Prep & Boss Guide</h1>
+        <p>Personal checklist auto-saves locally in your browser</p>
+      </div>
+      <div class="page-tabs">
+        <button class="page-tab ${state.page === 'prep' ? 'active' : ''}" onclick="state.page='prep';save();render()">1. Raid Prep & Checklist</button>
+        <button class="page-tab ${state.page === 'raid' ? 'active' : ''}" onclick="state.page='raid';save();render()">2. In-Raid Boss Guide</button>
+      </div>
+    </header>
+    <div class="selector-box">
+      <div class="class-row">
+        ${Object.entries(CLASSES).map(([cName, cData]) => `
+          <button class="class-btn ${state.cls === cName ? 'active' : ''}"
+            style="color:${cData.color}; border-color:${state.cls === cName ? cData.color : 'var(--border)'}"
+            onclick="selectClass('${cName}')">${cData.icon}<span>${cName}</span></button>
+        `).join("")}
+      </div>
+      <div class="sub-bar">
+        <div class="spec-row">
+          ${Object.keys(cObj.specs).map(sp => `
+            <button class="pill ${state.spec === sp ? 'active' : ''}"
+              style="${state.spec === sp ? `background:${cObj.color};border-color:${cObj.color};color:#111` : ''}"
+              onclick="selectSpec('${sp}')">${sp}</button>
+          `).join("")}
+        </div>
+        <div class="role-row">
+          ${ALL_ROLES.map(r => {
+            const allowed = cObj.roles.includes(r);
+            return `<button class="pill ${!allowed ? 'disabled' : (state.role === r ? 'active' : '')}"
+              ${!allowed ? 'disabled' : `onclick="selectRole('${r}')"`}>${r}</button>`;
+          }).join("")}
+        </div>
+      </div>
+    </div>
+    ${state.page === "prep" ? `
+      <div class="prep-header">
+        <div class="tier-toggle">
+          <button class="pill ${state.tier === 'best' ? 'active' : ''}" onclick="state.tier='best';save();render()">Best (Full Push)</button>
+          <button class="pill ${state.tier === 'budget' ? 'active' : ''}" onclick="state.tier='budget';save();render()">Budget (Farm / Save)</button>
+        </div>
+        <button class="reset-btn" onclick="resetToggles()">Reset Toggles</button>
+      </div>
+      <div class="rule-note">
+        <strong>WoW: Forever Stacking Rules:</strong> Flasks persist through death and stack with multiple Elixirs (different stats). Only <strong>one +2% Crit elixir</strong> applies at a time. Dragonbreath Chili stacks with Well Fed food.
+      </div>
+      <div class="cat-grid">
+        ${Object.entries(sObj[state.tier]).map(([cat, items]) => `
+          <div class="cat-card">
+            <h3>${cat}</h3>
+            ${items.map(([itemName, qty]) => {
+              const key = `${state.cls}|${state.spec}|${state.tier}|${itemName}`;
+              const isChecked = !!state.checked[key];
+              return `
+                <div class="item-row ${isChecked ? 'checked' : ''}" onclick="toggleCheck('${key.replace(/'/g, "\'")}')">
+                  <div class="item-info">
+                    <span class="item-name">${itemName}</span>
+                    <span class="item-qty">3-Hr Target: ${qty}</span>
+                  </div>
+                  <div class="switch"></div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `).join("")}
+      </div>
+      <div class="cta-wrap">
+        <button class="ready-btn" onclick="state.page='raid';save();render()">Ready to Raid →</button>
+      </div>
+    ` : `
+      <div class="raid-bar">
+        <div class="raid-pills">
+          ${Object.keys(RAIDS).map(rName => `
+            <button class="pill ${state.raid === rName ? 'active' : ''}"
+              onclick="state.raid='${rName}';state.bossIdx=0;state.subIdx=0;save();render()">${rName}</button>
+          `).join("")}
+          <select class="boss-select" onchange="state.bossIdx=Number(this.value);state.subIdx=0;save();render()">
+            ${raidBosses.map((b, idx) => `<option value="${idx}" ${state.bossIdx === idx ? 'selected' : ''}>${b.name}</option>`).join("")}
+          </select>
+        </div>
+      </div>
+      ${boss.subs.length > 1 ? `
+        <div class="sub-pills">
+          ${boss.subs.map((s, idx) => `
+            <button class="sub-pill ${state.subIdx === idx ? 'active' : ''}" onclick="state.subIdx=${idx};save();render()">
+              <span class="${s.type === 'BOSS' ? 'tag-boss' : 'tag-add'}">[${s.type}]</span>${s.label}
+            </button>
+          `).join("")}
+        </div>
+      ` : ""}
+      ${resistMsg ? `<div class="alert-box alert-resist">⚠ ${state.cls} (${state.spec}) Warning: ${resistMsg}</div>` : ""}
+      ${state.role === "Tank" ? `<div class="alert-box alert-tank">🛡 Tank Swap / Threshold: ${boss.tankSwap}</div>` : ""}
+      <div class="boss-grid">
+        <div class="boss-card">
+          <h3>Priority & Protection Consumables</h3>
+          <div class="badge-best">★ Best DPS Specs: ${boss.bestDps}</div>
+          <div class="pot-list">
+            ${boss.pots.map(p => `<span class="pot-pill">${p}</span>`).join("")}
+          </div>
+          <ul class="clean-list">
+            <li><strong>${sub.label} Priority:</strong> ${sub.priority}</li>
+          </ul>
+        </div>
+        <div class="boss-card">
+          <h3>Ability Name — What It Does (${sub.label})</h3>
+          ${sub.abilities.map(([aName, aDesc]) => `
+            <div class="ability-row">
+              <span class="ability-name">${aName}</span> — ${aDesc}
+            </div>
+          `).join("")}
+        </div>
+      </div>
+      <div class="hotfix-wrap">
+        <button class="hotfix-toggle" onclick="state.hotfixOpen=!state.hotfixOpen;save();render()">
+          ${state.hotfixOpen ? "▾ Hide Raid Hotfix History" : "▸ Show Raid Hotfix History (Dec 10 & Dec 11, 2026)"}
+        </button>
+        ${state.hotfixOpen ? `
+          <div class="hotfix-body">
+            <h4>December 11, 2026 Hotfixes</h4>
+            <ul class="clean-list">
+              <li><strong>Anara Chillwind (Hyjal):</strong> Singularity &amp; Starfall damage reduced by 35% and can now be resisted; Starfall starting CD +2s; Lunar Mark CD +7s, targets 5 (was 6), damage -4%; Lunar Fire CD -2s; Lunar Venting damage -35%.</li>
+              <li><strong>Consumables:</strong> Raid flasks and elixirs made cheaper/easier to maintain.</li>
+            </ul>
+            <h4>December 10, 2026 Hotfixes</h4>
+            <ul class="clean-list">
+              <li><strong>Both Raids:</strong> All enemies' melee damage reduced by 25%.</li>
+              <li><strong>The Barrow Deeps:</strong> Chillhowl HP -20%, Blizzard -10%, fixed Stalagmite Upheaval double-hit; Khalith &amp; Arrax HP -10%, Ruinous Blight initial -10%; Amethrax Geode Pulse -10%; Elder Tangleclaw &amp; all 4 totems + Crushing Waters HP -20%; Well of Sorrow &amp; Corrupted Tears HP -20%, Power Overwhelming -20%/stack.</li>
+              <li><strong>Hyjal Summit:</strong> Bandalar &amp; Treants HP -20%, Thorns -15%; Time-Lost Battalion Chaotic Attack &amp; Phasic Rend -10%; Ancient of Decay HP -20%, Mycosis -20%; Old Gloomlurker Horrors HP -25%, Gruesome Wail -10%; Elder Minderel &amp; Ala'ro HP -10%; Gharalis Boiling Scream initial -10% / periodic -20%; Anara Chillwind HP -20%, Lunar Cascade -20%.</li>
+            </ul>
+          </div>
+        ` : ""}
+      </div>
+    `}
+  `;
+}
+render();
+</script>
+</body>
+</html>
