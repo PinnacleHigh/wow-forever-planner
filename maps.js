@@ -90,6 +90,58 @@ const BOSS_MAPS = {
       { label: "1. Center Hold & Raid Spread", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:225,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:125,y:205},{x:175,y:220},{x:225,y:220},{x:275,y:205},{x:200,y:250}], puddles: [], aoe: null, note: "Hold Gharalis steady; spread ranged/healers and pre-pop Nature Protection." },
       { label: "2. Boiling Scream & Abyssal Zones", boss: {x:175,y:135}, mt: {x:162,y:112}, ot: {x:192,y:112}, melee: [{x:162,y:160},{x:180,y:164},{x:196,y:158}], ranged: [{x:115,y:215},{x:170,y:235},{x:230,y:235},{x:285,y:215},{x:200,y:260}], puddles: [{x:235,y:135,r:24}], aoe: {x:175,y:135,r:62}, note: "Rotate tank/healer cooldowns through Boiling Scream burst + ticks and step out of creeping abyssal puddles." }
     ]
+  },
+    "Kathris the Haunted": {
+    title: "Tactical Arena Replay — Soul Tether Spread & 30%/20%/10% Ghosts",
+    stages: [
+      { label: "1. Anchor & Soul Tether Spread", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:225,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:115,y:195},{x:160,y:235},{x:200,y:248},{x:240,y:235},{x:285,y:195}], puddles: [], aoe: {x:200,y:125,r:36}, note: "Keep Tremor Totem / Fear Ward up for Terrifying Screech; spread out for Soul Tether beams." },
+      { label: "2. 30% & 20% Ghost Waves", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:145,y:140}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:115,y:195},{x:160,y:235},{x:200,y:248},{x:240,y:235},{x:285,y:195}], puddles: [{x:115,y:115,r:15},{x:285,y:115,r:15}], aoe: null, note: "Haunting Ghosts spawn at 30% & 20% HP — slow/banish/kite them away so they never reach Kathris." },
+      { label: "3. 10% Burn (Ignore 3rd Ghosts)", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:225,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:115,y:195},{x:160,y:235},{x:200,y:248},{x:240,y:235},{x:285,y:195}], puddles: [{x:135,y:120,r:15},{x:265,y:120,r:15}], aoe: {x:200,y:125,r:52}, note: "At 10% HP ignore the 3rd ghost wave and burn Kathris down before ghosts reach him." }
+    ]
+  },
+  "Anara Chillwind": {
+    title: "Tactical Arena Replay — 20-Yd Tank Dispel Run-Out & Starfall",
+    stages: [
+      { label: "1. Center Hold & Raid Spread", boss: {x:200,y:135}, mt: {x:200,y:108}, ot: {x:226,y:114}, melee: [{x:182,y:160},{x:200,y:164},{x:218,y:160}], ranged: [{x:115,y:185},{x:155,y:235},{x:200,y:250},{x:245,y:235},{x:285,y:185}], puddles: [], aoe: null, note: "Hold Anara center; Ranged & Healers spread out across the lower arena for Starfall & Singularity." },
+      { label: "2. Tank Mark: Run 20 Yds Out!", boss: {x:200,y:135}, mt: {x:226,y:114}, ot: {x:105,y:75}, melee: [{x:182,y:160},{x:200,y:164},{x:218,y:160}], ranged: [{x:115,y:185},{x:155,y:235},{x:200,y:250},{x:245,y:235},{x:285,y:185}], puddles: [], aoe: {x:105,y:75,r:34}, note: "IMMEDIATE taunt swap on Lunar/Umbral Mark — debuffed tank runs 20+ yds clear BEFORE dispel!" },
+      { label: "3. Starfall & Singularity Dodge", boss: {x:200,y:135}, mt: {x:200,y:108}, ot: {x:226,y:114}, melee: [{x:182,y:160},{x:200,y:164},{x:218,y:160}], ranged: [{x:100,y:165},{x:145,y:245},{x:200,y:262},{x:255,y:245},{x:300,y:165}], puddles: [{x:155,y:195,r:18},{x:245,y:195,r:18}], aoe: {x:200,y:135,r:56}, note: "Move out of Lunar Fire ground patches and stay spread during Starfall / Singularity." }
+    ]
+  },
+  "Elder Minderel": {
+    title: "Tactical Arena Replay — Ala'ro Control & Crystallize Breakouts",
+    stages: [
+      { label: "1. Dual Hold (Minderel & Ala'ro)", boss: {x:175,y:120}, mt: {x:162,y:96}, ot: {x:235,y:96}, melee: [{x:168,y:146},{x:185,y:148},{x:228,y:146}], ranged: [{x:125,y:205},{x:175,y:220},{x:225,y:220},{x:275,y:205},{x:200,y:250}], puddles: [{x:235,y:120,r:14}], aoe: null, note: "Hold Minderel & Ala'ro cleanly; spread ranged/healers against Lunar Cascade & Moonfire." },
+      { label: "2. Break Crystallize Ice Blocks", boss: {x:175,y:120}, mt: {x:162,y:96}, ot: {x:235,y:96}, melee: [{x:168,y:146},{x:185,y:148},{x:228,y:146}], ranged: [{x:125,y:205},{x:175,y:220},{x:225,y:220},{x:275,y:205},{x:200,y:250}], puddles: [{x:235,y:120,r:14},{x:175,y:220,r:20}], aoe: {x:175,y:220,r:28}, note: "DPS switch immediately to shatter Crystallize ice blocks so trapped players can be healed again." }
+    ]
+  },
+  "Tracker Stillwind": {
+    title: "Tactical Arena Replay — Snare Trap Dodge & 4:30 DPS Race",
+    stages: [
+      { label: "1. Center Burn & Trap Dodge", boss: {x:200,y:130}, mt: {x:200,y:102}, ot: {x:226,y:108}, melee: [{x:182,y:155},{x:200,y:160},{x:218,y:155}], ranged: [{x:115,y:195},{x:160,y:230},{x:200,y:245},{x:240,y:230},{x:285,y:195}], puddles: [{x:145,y:185,r:15},{x:255,y:185,r:15}], aoe: null, note: "Avoid green Snare Traps (keep Free Action Potion ready) and push high DPS against the 4:30 Hard Berserk." },
+      { label: "2. Beast Add Pickup & Final Push", boss: {x:200,y:130}, mt: {x:200,y:102}, ot: {x:145,y:145}, melee: [{x:182,y:155},{x:200,y:160},{x:218,y:155}], ranged: [{x:115,y:195},{x:160,y:230},{x:200,y:245},{x:240,y:230},{x:285,y:195}], puddles: [{x:145,y:145,r:14},{x:255,y:145,r:14}], aoe: {x:200,y:130,r:48}, note: "OT grabs beast adds while DPS focus Stillwind down before 4:30 Berserk." }
+    ]
+  },
+  "Council of Thorns": {
+    title: "Tactical Arena Replay — Council Separation & Heal Interrupts",
+    stages: [
+      { label: "1. Split Council & Interrupt Heals", boss: {x:150,y:120}, mt: {x:140,y:96}, ot: {x:255,y:96}, melee: [{x:142,y:144},{x:160,y:146},{x:248,y:144}], ranged: [{x:125,y:210},{x:175,y:225},{x:225,y:225},{x:275,y:210},{x:200,y:255}], puddles: [{x:255,y:120,r:15},{x:200,y:95,r:15}], aoe: null, note: "Assign dedicated interrupt rotations on Tranquility & Regrowth; dispel Thorny Grasp roots rapidly." },
+      { label: "2. Focus Kill Order", boss: {x:150,y:120}, mt: {x:140,y:96}, ot: {x:255,y:96}, melee: [{x:138,y:144},{x:152,y:148},{x:166,y:144}], ranged: [{x:125,y:210},{x:175,y:225},{x:225,y:225},{x:275,y:210},{x:200,y:255}], puddles: [{x:255,y:120,r:15}], aoe: {x:150,y:120,r:34}, note: "Burn primary Council target first to cut raid Nature pressure while multi-dotting casters." }
+    ]
+  },
+  "Nythus the Dreambound": {
+    title: "Tactical Arena Replay — Dream Fog Dispels & Shadow Burst",
+    stages: [
+      { label: "1. Spread & Shadow Mitigation", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:226,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:115,y:195},{x:160,y:230},{x:200,y:245},{x:240,y:230},{x:285,y:195}], puddles: [], aoe: null, note: "Hold Nythus steady; spread ranged/healers with Shadow Protection active." },
+      { label: "2. Dream Fog Sleep & Shadow Burst", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:226,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:115,y:195},{x:160,y:230},{x:200,y:245},{x:240,y:230},{x:285,y:195}], puddles: [{x:160,y:230,r:22},{x:240,y:230,r:22}], aoe: {x:200,y:125,r:56}, note: "Healers rapidly dispel Dream Fog / Nightmare sleeps and top the raid through Shadow Burst." }
+    ]
+  },
+  "The Wild King (Final Boss)": {
+    title: "Tactical Arena Replay — Wild God Form Shifts & Final Burn",
+    stages: [
+      { label: "1. Physical / Tank Swap Forms", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:228,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:120,y:195},{x:165,y:230},{x:200,y:245},{x:235,y:230},{x:280,y:195}], puddles: [], aoe: {x:200,y:98,r:28}, note: "Rotate tanks and major defensive cooldowns during heavy physical Wild God forms; pace healer mana." },
+      { label: "2. Elemental AoE Forms (Spread)", boss: {x:200,y:125}, mt: {x:228,y:104}, ot: {x:200,y:98}, melee: [{x:175,y:152},{x:200,y:158},{x:225,y:152}], ranged: [{x:100,y:175},{x:145,y:245},{x:200,y:262},{x:255,y:245},{x:300,y:175}], puddles: [{x:155,y:195,r:18},{x:245,y:195,r:18}], aoe: {x:200,y:125,r:62}, note: "Match Resistance Auras/Totems to active elemental Wild God phase; spread out for elemental AoE." },
+      { label: "3. Nordrassil Final Burn", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:228,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:110,y:190},{x:155,y:235},{x:200,y:250},{x:245,y:235},{x:290,y:190}], puddles: [], aoe: {x:200,y:125,r:70}, note: "Pop Major Mana Pots, Runes, and remaining offensive cooldowns for the final phase burn." }
+    ]
   }
 };
 
