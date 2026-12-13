@@ -147,10 +147,12 @@ const BOSS_MAPS = {
     ]
   },
   "Tracker Stillwind": {
-    title: "Tactical Arena Replay — Snare Trap Dodge & 4:30 DPS Race",
+    title: "Tactical Arena Replay — Snare Trap Dodge, Beast Adds & 4:30 Berserk",
     stages: [
-      { label: "1. Center Burn & Trap Dodge", boss: {x:200,y:130}, mt: {x:200,y:102}, ot: {x:226,y:108}, melee: [{x:182,y:155},{x:200,y:160},{x:218,y:155}], ranged: [{x:115,y:195},{x:160,y:230},{x:200,y:245},{x:240,y:230},{x:285,y:195}], puddles: [{x:145,y:185,r:15},{x:255,y:185,r:15}], aoe: null, note: "Avoid green Snare Traps (keep Free Action Potion ready) and push high DPS against the 4:30 Hard Berserk." },
-      { label: "2. Beast Add Pickup & Final Push", boss: {x:200,y:130}, mt: {x:200,y:102}, ot: {x:145,y:145}, melee: [{x:182,y:155},{x:200,y:160},{x:218,y:155}], ranged: [{x:115,y:195},{x:160,y:230},{x:200,y:245},{x:240,y:230},{x:285,y:195}], puddles: [{x:145,y:145,r:14},{x:255,y:145,r:14}], aoe: {x:200,y:130,r:48}, note: "OT grabs beast adds while DPS focus Stillwind down before 4:30 Berserk." }
+      { label: "1. Aggressive Pull & Volley Spread", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:226,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:115,y:195},{x:160,y:230},{x:200,y:245},{x:240,y:230},{x:285,y:195}], puddles: [], aoe: null, note: "Pop offensive cooldowns on pull against the strict 4:30 hard berserk; spread ranged/healers to minimize Volley splash." },
+      { label: "2. Snare Traps & Free Action Potions", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:226,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:100,y:175},{x:140,y:245},{x:200,y:262},{x:260,y:245},{x:300,y:175}], puddles: [{x:150,y:185,r:16},{x:250,y:185,r:16},{x:200,y:210,r:16}], aoe: {x:150,y:185,r:24}, note: "Watch your feet for green Snare Traps across the floor — keep Free Action Potions ready to break immobilizes." },
+      { label: "3. Beast Add Wave (OT Intercept!)", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:135,y:150}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:105,y:185},{x:150,y:240},{x:200,y:255},{x:250,y:240},{x:295,y:185}], puddles: [{x:135,y:150,r:14},{x:265,y:150,r:14}], aoe: {x:135,y:150,r:28}, note: "OT picks up spawned beast adds cleanly (or drags them onto Stillwind for cleave) so healers stay untouched." },
+      { label: "4. Beat the 4:30 Hard Berserk", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:226,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:115,y:195},{x:160,y:230},{x:200,y:245},{x:240,y:230},{x:285,y:195}], puddles: [], aoe: {x:200,y:125,r:56}, note: "Pop Major Frenzy / Spellblasting potions and remaining cooldowns to finish Tracker Stillwind before 4:30!" }
     ]
   },
   "Council of Thorns": {
