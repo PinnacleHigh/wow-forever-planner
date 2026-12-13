@@ -183,6 +183,7 @@ const BOSS_MAPS = {
       { label: "5. Final Nordrassil Burn (<20% HP)", boss: {x:200,y:125}, mt: {x:228,y:104}, ot: {x:200,y:98}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:110,y:190},{x:155,y:235},{x:200,y:250},{x:245,y:235},{x:290,y:190}], puddles: [], aoe: {x:200,y:125,r:76}, note: "Pop Major Mana Pots, Demonic Runes, and all remaining offensive/defensive cooldowns to finish The Wild King!" }
     ]
   }
+};
 
 
     
