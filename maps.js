@@ -18,7 +18,6 @@ const BOSS_MAPS = {
       { label: "3. Deepfrost Spiderlings", boss: {x:190,y:112}, mt: {x:175,y:92}, ot: {x:218,y:92}, melee: [{x:180,y:136},{x:200,y:138},{x:220,y:136}], ranged: [{x:140,y:205},{x:180,y:215},{x:220,y:215},{x:260,y:205},{x:200,y:245}], puddles: [{x:215,y:110,r:14},{x:165,y:125,r:18},{x:235,y:125,r:18}], aoe: null, note: "Frost Nova / snare Deepfrost Spiderlings onto the twin bosses and AoE cleave down while cleansing Ruinous Blight." }
     ]
   }
-
 };
 
 let mapBoss = "", mapPlaying = true, mapTime = 0, lastTick = performance.now();
