@@ -138,10 +138,12 @@ const BOSS_MAPS = {
     ]
   },
   "Elder Minderel": {
-    title: "Tactical Arena Replay — Ala'ro Control & Crystallize Breakouts",
+    title: "Tactical Arena Replay — Minderel & Ala'ro Control + Crystallize Breakouts",
     stages: [
-      { label: "1. Dual Hold (Minderel & Ala'ro)", boss: {x:175,y:120}, mt: {x:162,y:96}, ot: {x:235,y:96}, melee: [{x:168,y:146},{x:185,y:148},{x:228,y:146}], ranged: [{x:125,y:205},{x:175,y:220},{x:225,y:220},{x:275,y:205},{x:200,y:250}], puddles: [{x:235,y:120,r:14}], aoe: null, note: "Hold Minderel & Ala'ro cleanly; spread ranged/healers against Lunar Cascade & Moonfire." },
-      { label: "2. Break Crystallize Ice Blocks", boss: {x:175,y:120}, mt: {x:162,y:96}, ot: {x:235,y:96}, melee: [{x:168,y:146},{x:185,y:148},{x:228,y:146}], ranged: [{x:125,y:205},{x:175,y:220},{x:225,y:220},{x:275,y:205},{x:200,y:250}], puddles: [{x:235,y:120,r:14},{x:175,y:220,r:20}], aoe: {x:175,y:220,r:28}, note: "DPS switch immediately to shatter Crystallize ice blocks so trapped players can be healed again." }
+      { label: "1. Dual Tank Hold (Minderel & Ala'ro)", boss: {x:172,y:120}, mt: {x:160,y:96}, ot: {x:238,y:96}, melee: [{x:168,y:146},{x:185,y:148},{x:228,y:146}], ranged: [{x:125,y:205},{x:175,y:220},{x:225,y:220},{x:275,y:205},{x:200,y:250}], puddles: [{x:238,y:120,r:14}], aoe: null, note: "MT holds Elder Minderel (left) while OT tanks Ala'ro (right); spread ranged/healers across the lower arena." },
+      { label: "2. Lunar Cascade & Moonfire Mitigation", boss: {x:172,y:120}, mt: {x:160,y:96}, ot: {x:238,y:96}, melee: [{x:168,y:146},{x:185,y:148},{x:228,y:146}], ranged: [{x:115,y:195},{x:165,y:230},{x:235,y:230},{x:285,y:195},{x:200,y:258}], puddles: [{x:238,y:120,r:14}], aoe: {x:172,y:120,r:48}, note: "Keep Greater Arcane Protection active and rapidly top random targets hit by Lunar Cascade and Moonfire." },
+      { label: "3. Break Crystallize Ice Blocks Fast!", boss: {x:172,y:120}, mt: {x:160,y:96}, ot: {x:238,y:96}, melee: [{x:168,y:146},{x:185,y:148},{x:228,y:146}], ranged: [{x:115,y:195},{x:175,y:220},{x:235,y:230},{x:285,y:195},{x:200,y:258}], puddles: [{x:238,y:120,r:14},{x:175,y:220,r:20}], aoe: {x:175,y:220,r:30}, note: "#1 Priority: Crystallize encases a player in an ice block (stunned & immune to heals) — ranged swap immediately to break it!" },
+      { label: "4. Clean Up & Finish Encounter", boss: {x:172,y:120}, mt: {x:160,y:96}, ot: {x:238,y:96}, melee: [{x:168,y:146},{x:185,y:148},{x:228,y:146}], ranged: [{x:125,y:205},{x:175,y:220},{x:225,y:220},{x:275,y:205},{x:200,y:250}], puddles: [{x:238,y:120,r:14}], aoe: null, note: "Keep breaking Crystallize blocks on sight while burning Minderel and Ala'ro down." }
     ]
   },
   "Tracker Stillwind": {
