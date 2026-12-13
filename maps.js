@@ -58,11 +58,13 @@ const BOSS_MAPS = {
     ]
   },
   "Bandalar": {
-    title: "Tactical Arena Replay — Wild Slash Cone, Heaven's Wrath & Treant Wave",
+    title: "Tactical Arena Replay — Wild Slash, Heaven's Wrath & Treant Loop",
     stages: [
-      { label: "1. Frontal Wild Slash Hold", boss: {x:200,y:105}, mt: {x:200,y:78}, ot: {x:230,y:85}, melee: [{x:184,y:130},{x:200,y:134},{x:216,y:130}], ranged: [{x:135,y:205},{x:178,y:215},{x:222,y:215},{x:265,y:205},{x:200,y:245}], puddles: [], aoe: {x:200,y:78,r:26}, note: "Face Bandalar North away from raid for Wild Slash frontal cleave; watch Thorns Aura reflection on melee." },
-      { label: "2. Heaven's Wrath 10-Yd Spread", boss: {x:200,y:105}, mt: {x:200,y:78}, ot: {x:230,y:85}, melee: [{x:162,y:132},{x:200,y:142},{x:238,y:132}], ranged: [{x:100,y:175},{x:140,y:245},{x:200,y:268},{x:260,y:245},{x:300,y:175}], puddles: [], aoe: {x:140,y:245,r:28}, note: "Marked players spread 10+ yds apart before Heaven's Wrath detonates so circles never overlap." },
-      { label: "3. Treants Spawn & OT Pickup", boss: {x:200,y:105}, mt: {x:200,y:78}, ot: {x:265,y:135}, melee: [{x:235,y:132},{x:248,y:145},{x:220,y:138}], ranged: [{x:135,y:205},{x:178,y:215},{x:222,y:215},{x:265,y:205},{x:200,y:245}], puddles: [{x:265,y:120,r:14},{x:280,y:138,r:14},{x:260,y:152,r:14}], aoe: {x:268,y:136,r:30}, note: "Force of Nature spawns multiple Treants — OT gathers them cleanly on the right for controlled cleave (watch Thorns)." }
+      { label: "1. North Hold & Wild Slash Cone", boss: {x:200,y:105}, mt: {x:200,y:78}, ot: {x:230,y:85}, melee: [{x:184,y:130},{x:200,y:134},{x:216,y:130}], ranged: [{x:135,y:205},{x:178,y:215},{x:222,y:215},{x:265,y:205},{x:200,y:245}], puddles: [], aoe: {x:200,y:78,r:28}, note: "Face Bandalar North away from the raid for frontal Wild Slash; melee watch Thorns Aura Nature reflection per swing." },
+      { label: "2. Entangling Roots Magic Dispel", boss: {x:200,y:105}, mt: {x:200,y:78}, ot: {x:230,y:85}, melee: [{x:184,y:130},{x:200,y:134},{x:216,y:130}], ranged: [{x:135,y:205},{x:178,y:215},{x:222,y:215},{x:265,y:205},{x:200,y:245}], puddles: [{x:178,y:215,r:14},{x:265,y:205,r:14}], aoe: null, note: "Healers rapidly magic-dispel Entangling Roots so players can move freely before Heaven's Wrath marks go out." },
+      { label: "3. Heaven's Wrath 10-Yd Spread", boss: {x:200,y:105}, mt: {x:200,y:78}, ot: {x:230,y:85}, melee: [{x:155,y:135},{x:200,y:145},{x:245,y:135}], ranged: [{x:95,y:175},{x:135,y:248},{x:200,y:270},{x:265,y:248},{x:305,y:175}], puddles: [], aoe: {x:135,y:248,r:30}, note: "Marked players spread 10+ yds apart immediately — 2–3 overlapping Heaven's Wrath detonations are lethal!" },
+      { label: "4. Force of Nature Treants Spawn", boss: {x:200,y:105}, mt: {x:200,y:78}, ot: {x:265,y:135}, melee: [{x:235,y:132},{x:248,y:145},{x:220,y:138}], ranged: [{x:135,y:205},{x:178,y:215},{x:222,y:215},{x:265,y:205},{x:200,y:245}], puddles: [{x:265,y:120,r:14},{x:280,y:138,r:14},{x:260,y:152,r:14}], aoe: {x:268,y:136,r:30}, note: "OT gathers Force of Nature Treants cleanly on the right; DPS cleave Treants down (watch Thorns damage)." },
+      { label: "5. Reset Stack & 60s Loop Repeat", boss: {x:200,y:105}, mt: {x:200,y:78}, ot: {x:230,y:85}, melee: [{x:184,y:130},{x:200,y:134},{x:216,y:130}], ranged: [{x:135,y:205},{x:178,y:215},{x:222,y:215},{x:265,y:205},{x:200,y:245}], puddles: [], aoe: null, note: "Bandalar runs on a strict 60-second ability loop — reset positions cleanly after each Treant wave." }
     ]
   },
   "Ancient of Decay": {
