@@ -1,4 +1,6 @@
-  "Chillhowl": {
+const BOSS_MAPS = {
+  
+"Chillhowl": {
     title: "Tactical Arena Replay — Perimeter Rotation & Frigid Squall",
     stages: [
       { label: "1. Edge Pull & Raid Spread", boss: {x:200,y:34}, mt: {x:188,y:20}, ot: {x:212,y:20}, melee: [{x:182,y:58},{x:200,y:62},{x:218,y:58}], ranged: [{x:145,y:115},{x:200,y:125},{x:255,y:115},{x:175,y:155},{x:225,y:155}], puddles: [], aoe: null, note: "Anchor Chillhowl against the outer wall. Ranged/Healers spread 5+ yds apart in the center floor." },
