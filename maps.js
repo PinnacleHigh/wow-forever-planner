@@ -109,10 +109,12 @@ const BOSS_MAPS = {
     ]
   },
   "Gharalis the Abyssal": {
-    title: "Tactical Arena Replay — Boiling Scream Mitigation & Void Zones",
+    title: "Tactical Arena Replay — Abyssal Slam Zones & Boiling Scream Mitigation",
     stages: [
-      { label: "1. Center Hold & Raid Spread", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:225,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:125,y:205},{x:175,y:220},{x:225,y:220},{x:275,y:205},{x:200,y:250}], puddles: [], aoe: null, note: "Hold Gharalis steady; spread ranged/healers and pre-pop Nature Protection." },
-      { label: "2. Boiling Scream & Abyssal Zones", boss: {x:175,y:135}, mt: {x:162,y:112}, ot: {x:192,y:112}, melee: [{x:162,y:160},{x:180,y:164},{x:196,y:158}], ranged: [{x:115,y:215},{x:170,y:235},{x:230,y:235},{x:285,y:215},{x:200,y:260}], puddles: [{x:235,y:135,r:24}], aoe: {x:175,y:135,r:62}, note: "Rotate tank/healer cooldowns through Boiling Scream burst + ticks and step out of creeping abyssal puddles." }
+      { label: "1. Center Hold & Raid Spread", boss: {x:200,y:120}, mt: {x:200,y:92}, ot: {x:226,y:98}, melee: [{x:182,y:146},{x:200,y:150},{x:218,y:146}], ranged: [{x:120,y:200},{x:170,y:220},{x:230,y:220},{x:280,y:200},{x:200,y:250}], puddles: [], aoe: null, note: "Anchor Gharalis upper-center; spread ranged/healers and pre-pop Greater Nature Protection Potion." },
+      { label: "2. Abyssal Slam & Creeping Zones", boss: {x:165,y:130}, mt: {x:152,y:106}, ot: {x:184,y:106}, melee: [{x:152,y:156},{x:170,y:160},{x:186,y:154}], ranged: [{x:110,y:210},{x:165,y:235},{x:235,y:235},{x:290,y:210},{x:200,y:260}], puddles: [{x:225,y:125,r:24}], aoe: {x:152,y:106,r:26}, note: "Mitigate heavy Abyssal Slam tank hits and drag boss smoothly out of creeping abyssal/acid zones." },
+      { label: "3. Boiling Scream (Burst + Ticks)", boss: {x:165,y:130}, mt: {x:152,y:106}, ot: {x:184,y:106}, melee: [{x:152,y:156},{x:170,y:160},{x:186,y:154}], ranged: [{x:110,y:210},{x:165,y:235},{x:235,y:235},{x:290,y:210},{x:200,y:260}], puddles: [{x:225,y:125,r:24}], aoe: {x:165,y:130,r:72}, note: "Rotate healer cooldowns, Tranquility, and Elixir of Poison Resistance through Boiling Scream burst and DoT ticks." },
+      { label: "4. Rotate Clean Floor & Finish", boss: {x:240,y:130}, mt: {x:255,y:106}, ot: {x:222,y:106}, melee: [{x:226,y:156},{x:244,y:160},{x:260,y:154}], ranged: [{x:120,y:205},{x:170,y:225},{x:230,y:225},{x:280,y:205},{x:200,y:255}], puddles: [{x:225,y:125,r:24},{x:165,y:135,r:22}], aoe: null, note: "Keep stepping out of creeping ground zones and burn Gharalis down cleanly." }
     ]
   },
   "Kathris the Haunted": {
