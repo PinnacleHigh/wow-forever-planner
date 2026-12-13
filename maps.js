@@ -174,15 +174,15 @@ const BOSS_MAPS = {
     ]
   },
   "The Wild King (Final Boss)": {
-    title: "Tactical Arena Replay — Wild God Form Shifts & Final Burn",
+    title: "Tactical Arena Replay — Wild God Aspect Transitions & Final Burn",
     stages: [
-      { label: "1. Physical / Tank Swap Forms", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:228,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:120,y:195},{x:165,y:230},{x:200,y:245},{x:235,y:230},{x:280,y:195}], puddles: [], aoe: {x:200,y:98,r:28}, note: "Rotate tanks and major defensive cooldowns during heavy physical Wild God forms; pace healer mana." },
-      { label: "2. Elemental AoE Forms (Spread)", boss: {x:200,y:125}, mt: {x:228,y:104}, ot: {x:200,y:98}, melee: [{x:175,y:152},{x:200,y:158},{x:225,y:152}], ranged: [{x:100,y:175},{x:145,y:245},{x:200,y:262},{x:255,y:245},{x:300,y:175}], puddles: [{x:155,y:195,r:18},{x:245,y:195,r:18}], aoe: {x:200,y:125,r:62}, note: "Match Resistance Auras/Totems to active elemental Wild God phase; spread out for elemental AoE." },
-      { label: "3. Nordrassil Final Burn", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:228,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:110,y:190},{x:155,y:235},{x:200,y:250},{x:245,y:235},{x:290,y:190}], puddles: [], aoe: {x:200,y:125,r:70}, note: "Pop Major Mana Pots, Runes, and remaining offensive cooldowns for the final phase burn." }
+      { label: "1. Nordrassil Pull & Mana Pacing", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:228,y:104}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:120,y:195},{x:165,y:230},{x:200,y:245},{x:235,y:230},{x:280,y:195}], puddles: [], aoe: null, note: "Anchor The Wild King upper-center; spread ranged/healers and pace healer mana through early Aspect transitions." },
+      { label: "2. Bear Form (Tank Swaps & Stoneshield)", boss: {x:200,y:125}, mt: {x:228,y:104}, ot: {x:200,y:98}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:120,y:195},{x:165,y:230},{x:200,y:245},{x:235,y:230},{x:280,y:195}], puddles: [], aoe: {x:200,y:98,r:28}, note: "Heavy physical Bear/Guardian strikes: pop Greater Stoneshield Potions and execute tank swaps cleanly." },
+      { label: "3. Cat / Stag Form (High Mobility & Cleave)", boss: {x:175,y:135}, mt: {x:162,y:110}, ot: {x:192,y:112}, melee: [{x:162,y:160},{x:180,y:164},{x:196,y:158}], ranged: [{x:110,y:205},{x:160,y:240},{x:200,y:255},{x:240,y:240},{x:290,y:205}], puddles: [{x:235,y:135,r:18}], aoe: {x:175,y:135,r:40}, note: "Fast melee bursts & targeted charges: keep tanks topped, pre-shield targets, and step out of ground hazards." },
+      { label: "4. Moonkin / Elemental Aspect (Spread & Resist)", boss: {x:200,y:125}, mt: {x:200,y:98}, ot: {x:228,y:104}, melee: [{x:172,y:154},{x:200,y:160},{x:228,y:154}], ranged: [{x:95,y:175},{x:142,y:245},{x:200,y:265},{x:258,y:245},{x:305,y:175}], puddles: [{x:155,y:195,r:18},{x:245,y:195,r:18}], aoe: {x:200,y:125,r:66}, note: "Swap Paladin Auras / Shaman Totems to match active elemental phase; spread wide and use Magic Resistance Potions." },
+      { label: "5. Final Nordrassil Burn (<20% HP)", boss: {x:200,y:125}, mt: {x:228,y:104}, ot: {x:200,y:98}, melee: [{x:182,y:150},{x:200,y:154},{x:218,y:150}], ranged: [{x:110,y:190},{x:155,y:235},{x:200,y:250},{x:245,y:235},{x:290,y:190}], puddles: [], aoe: {x:200,y:125,r:76}, note: "Pop Major Mana Pots, Demonic Runes, and all remaining offensive/defensive cooldowns to finish The Wild King!" }
     ]
   }
-};
-
 
 
 let mapBoss = "", mapPlaying = true, mapTime = 0, lastTick = performance.now();
