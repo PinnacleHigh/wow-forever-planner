@@ -186,7 +186,6 @@ const BOSS_MAPS = {
 
 
     
-
 let mapBoss = "", mapPlaying = true, mapTime = 0, lastTick = performance.now();
 const STAGE_MS = 2400;
 
@@ -278,46 +277,32 @@ function renderBossMap(bossName) {
   const m = BOSS_MAPS[bossName];
   if (!m) return "";
   const st = m.stages[0];
-  return `
-    <div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-        <h3 style="font-size:0.88rem;text-transform:uppercase;color:var(--accent);margin:0;">🗺 ${m.title}</h3>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <button id="map-play-btn" class="pill" onclick="toggleMapPlay()">${mapPlaying ? "⏸ Pause" : "▶ Play Loop"}</button>
-          ${m.stages.map((s, i) => `<button id="m-btn-${i}" class="pill ${i===0?'active':''}" onclick="setMapStage(${i}, true)">${s.label}</button>`).join("")}
-        </div>
-      </div>
-      <div style="display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:14px;align-items:center;">
-        <svg id="tactical-svg" viewBox="0 0 400 310" style="width:100%;background:#090d16;border:1px solid var(--border);border-radius:10px;">
-          <circle cx="200" cy="155" r="142" fill="#0f1624" stroke="#2d3b55" stroke-width="2" stroke-dasharray="4 4"/>
-          <text x="200" y="10" fill="#64748b" font-size="9" text-anchor="middle">12:00</text>
-          <text x="348" y="158" fill="#64748b" font-size="9">3:00</text>
-          <text x="200" y="307" fill="#64748b" font-size="9" text-anchor="middle">6:00</text>
-          <text x="42" y="158" fill="#64748b" font-size="9">9:00</text>
-          <g id="m-puddles"></g>
-          <g id="m-aoe"></g>
-          <g id="m-boss" transform="translate(${st.boss.x},${st.boss.y})">
-            <circle cx="0" cy="0" r="14" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
-            <text x="0" y="3" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle">BOSS</text>
-          </g>
-          <g id="m-mt" transform="translate(${st.mt.x},${st.mt.y})">
-            <circle cx="0" cy="0" r="7" fill="#f59e0b"/><text x="0" y="2.5" fill="#111" font-size="6" font-weight="bold" text-anchor="middle">MT</text>
-          </g>
-          <g id="m-ot" transform="translate(${st.ot.x},${st.ot.y})">
-            <circle cx="0" cy="0" r="7" fill="#fbbf24"/><text x="0" y="2.5" fill="#111" font-size="6" font-weight="bold" text-anchor="middle">OT</text>
-          </g>
-          ${st.melee.map((pt, i) => `<circle id="m-melee-${i}" cx="0" cy="0" r="5.5" fill="#eab308" transform="translate(${pt.x},${pt.y})"/>`).join("")}
-          ${st.ranged.map((pt, i) => `<circle id="m-ranged-${i}" cx="0" cy="0" r="5.5" fill="#38bdf8" transform="translate(${pt.x},${pt.y})"/>`).join("")}
-        </svg>
-        <div style="font-size:0.86rem;">
-          <div id="m-stage-label" style="color:var(--accent);font-weight:800;margin-bottom:6px;">${st.label}</div>
-          <p id="m-stage-note" style="color:var(--text);margin-bottom:10px;">${st.note}</p>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.75rem;color:var(--muted);">
-            <span>🔴 Boss</span><span>🟠 Tanks (MT/OT)</span><span>🟡 Melee</span><span>🔵 Ranged/Healers</span><span>❄️ Snowdrift Ice</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
+  return [
+    '<div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;">',
+    '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">',
+    `<h3 style="font-size:0.88rem;text-transform:uppercase;color:var(--accent);margin:0;">🗺 ${m.title}</h3>`,
+    '<div style="display:flex;flex-wrap:wrap;gap:6px;">',
+    `<button id="map-play-btn" class="pill" onclick="toggleMapPlay()">${mapPlaying ? "⏸ Pause" : "▶ Play Loop"}</button>`,
+    m.stages.map((s, i) => `<button id="m-btn-${i}" class="pill ${i===0?'active':''}" onclick="setMapStage(${i}, true)">${s.label}</button>`).join(""),
+    '</div></div>',
+    '<div style="display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:14px;align-items:center;">',
+    '<svg id="tactical-svg" viewBox="0 0 400 310" style="width:100%;background:#090d16;border:1px solid var(--border);border-radius:10px;">',
+    '<circle cx="200" cy="155" r="142" fill="#0f1624" stroke="#2d3b55" stroke-width="2" stroke-dasharray="4 4"/>',
+    '<text x="200" y="10" fill="#64748b" font-size="9" text-anchor="middle">12:00</text>',
+    '<text x="348" y="158" fill="#64748b" font-size="9">3:00</text>',
+    '<text x="200" y="307" fill="#64748b" font-size="9" text-anchor="middle">6:00</text>',
+    '<text x="42" y="158" fill="#64748b" font-size="9">9:00</text>',
+    '<g id="m-puddles"></g><g id="m-aoe"></g>',
+    `<g id="m-boss" transform="translate(${st.boss.x},${st.boss.y})"><circle cx="0" cy="0" r="14" fill="#ef4444" stroke="#fff" stroke-width="1.5"/><text x="0" y="3" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle">BOSS</text></g>`,
+    `<g id="m-mt" transform="translate(${st.mt.x},${st.mt.y})"><circle cx="0" cy="0" r="7" fill="#f59e0b"/><text x="0" y="2.5" fill="#111" font-size="6" font-weight="bold" text-anchor="middle">MT</text></g>`,
+    `<g id="m-ot" transform="translate(${st.ot.x},${st.ot.y})"><circle cx="0" cy="0" r="7" fill="#fbbf24"/><text x="0" y="2.5" fill="#111" font-size="6" font-weight="bold" text-anchor="middle">OT</text></g>`,
+    st.melee.map((pt, i) => `<circle id="m-melee-${i}" cx="0" cy="0" r="5.5" fill="#eab308" transform="translate(${pt.x},${pt.y})"/>`).join(""),
+    st.ranged.map((pt, i) => `<circle id="m-ranged-${i}" cx="0" cy="0" r="5.5" fill="#38bdf8" transform="translate(${pt.x},${pt.y})"/>`).join(""),
+    '</svg>',
+    '<div style="font-size:0.86rem;">',
+    `<div id="m-stage-label" style="color:var(--accent);font-weight:800;margin-bottom:6px;">${st.label}</div>`,
+    `<p id="m-stage-note" style="color:var(--text);margin-bottom:10px;">${st.note}</p>`,
+    '<div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.75rem;color:var(--muted);"><span>🔴 Boss</span><span>🟠 Tanks (MT/OT)</span><span>🟡 Melee</span><span>🔵 Ranged/Healers</span><span>💠 Adds / Zones</span></div>',
+    '</div></div></div>'
+  ].join("");
 }
-
