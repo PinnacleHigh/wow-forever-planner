@@ -40,6 +40,13 @@ const BOSS_MAPS = {
       { label: "2. Corrupted Tears Spawn", boss: {x:200,y:145}, mt: {x:200,y:118}, ot: {x:140,y:155}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [{x:135,y:155,r:16},{x:265,y:155,r:16}], aoe: {x:200,y:145,r:48}, note: "Ranged swap to destroy Corrupted Tears quickly while tanks/healers mitigate Hydraulic Press & Power Overwhelming." },
       { label: "3. High-Stack Final Burn", boss: {x:200,y:145}, mt: {x:224,y:122}, ot: {x:200,y:118}, melee: [{x:180,y:168},{x:200,y:172},{x:220,y:168}], ranged: [{x:105,y:120},{x:125,y:215},{x:200,y:245},{x:275,y:215},{x:295,y:120}], puddles: [], aoe: {x:200,y:145,r:68}, note: "Pop remaining offensive cooldowns, Spellblasting/Frenzy pots, and Mana Runes to beat the 4:00 Berserk." }
     ]
+  },
+    "Locked Wing (Ravus, Darlissa, Del'lynar, Sonya)": {
+    title: "Tactical Arena Replay — Twin Separation & Interrupts",
+    stages: [
+      { label: "1. Split Ravus & Darlissa", boss: {x:150,y:120}, mt: {x:140,y:96}, ot: {x:255,y:96}, melee: [{x:138,y:144},{x:155,y:146},{x:248,y:144}], ranged: [{x:125,y:215},{x:175,y:225},{x:225,y:225},{x:275,y:215},{x:200,y:255}], puddles: [{x:255,y:120,r:14}], aoe: null, note: "Separate Ravus (left) & Darlissa (right). Assign kicks on Darlissa's Shadow Volley and decurse rapidly." },
+      { label: "2. Demon Add CC & Focus Burn", boss: {x:150,y:120}, mt: {x:140,y:96}, ot: {x:255,y:96}, melee: [{x:242,y:142},{x:255,y:146},{x:268,y:142}], ranged: [{x:125,y:215},{x:175,y:225},{x:225,y:225},{x:275,y:215},{x:200,y:255}], puddles: [{x:255,y:120,r:14},{x:200,y:85,r:14}], aoe: {x:255,y:120,r:34}, note: "Warlocks Enslave/Banish demon adds; burn Darlissa down first while healers rotate Shadow Protection." }
+    ]
   }
 };
 
