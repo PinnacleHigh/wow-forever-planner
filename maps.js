@@ -24,6 +24,14 @@ const BOSS_MAPS = {
       { label: "2. Unstable Amethyst & Spires", boss: {x:200,y:120}, mt: {x:222,y:92}, ot: {x:192,y:92}, melee: [{x:182,y:146},{x:200,y:150},{x:218,y:146}], ranged: [{x:110,y:190},{x:155,y:245},{x:245,y:245},{x:290,y:190},{x:200,y:265}], puddles: [{x:140,y:215,r:20},{x:260,y:215,r:20},{x:155,y:135,r:15},{x:245,y:135,r:15}], aoe: null, note: "Ranged step out of purple Unstable Amethyst pools; Crystal Spires spawn around mid-room." },
       { label: "3. Spire Launch & Geode Pulse", boss: {x:160,y:145}, mt: {x:142,y:128}, ot: {x:172,y:122}, melee: [{x:155,y:172},{x:176,y:174},{x:192,y:166}], ranged: [{x:110,y:215},{x:165,y:250},{x:235,y:250},{x:285,y:215},{x:200,y:268}], puddles: [{x:140,y:215,r:20},{x:260,y:215,r:20}], aoe: {x:160,y:145,r:75}, note: "Tank kites boss away from Spires before Crystal Launch; pre-pop Arcane Prot for Geode Pulse." }
     ]
+  },
+    "Elder Tangleclaw": {
+    title: "Tactical Arena Replay — 4-Totem Kill Order & 30% Resurgence",
+    stages: [
+      { label: "1. Center Hold & 2 Totems", boss: {x:200,y:140}, mt: {x:200,y:115}, ot: {x:224,y:120}, melee: [{x:184,y:164},{x:200,y:168},{x:216,y:164}], ranged: [{x:135,y:215},{x:180,y:228},{x:220,y:228},{x:265,y:215},{x:200,y:255}], puddles: [{x:145,y:125,r:14},{x:255,y:125,r:14}], aoe: null, note: "Hold boss center. Boss spawns 2 totems at a time — single-target swap immediately (AoE misses totems)." },
+      { label: "2. 30% HP: #1 Fire Totem", boss: {x:200,y:145}, mt: {x:200,y:120}, ot: {x:235,y:155}, melee: [{x:152,y:115},{x:162,y:126},{x:145,y:132}], ranged: [{x:125,y:195},{x:175,y:225},{x:225,y:225},{x:275,y:195},{x:200,y:255}], puddles: [{x:145,y:115,r:16},{x:255,y:115,r:16},{x:145,y:185,r:16},{x:255,y:185,r:16}], aoe: {x:145,y:115,r:28}, note: "At 30% HP Totemic Resurgence spawns all 4: Burn #1 Fire Totem (top-left) first to stop Flame Nova!" },
+      { label: "3. #2 Wind → #3 Water → #4 Earth", boss: {x:200,y:145}, mt: {x:200,y:120}, ot: {x:248,y:178}, melee: [{x:242,y:118},{x:258,y:128},{x:265,y:115}], ranged: [{x:125,y:195},{x:175,y:225},{x:225,y:225},{x:275,y:195},{x:200,y:255}], puddles: [{x:255,y:115,r:16},{x:145,y:185,r:16},{x:255,y:185,r:16}], aoe: {x:255,y:115,r:28}, note: "Swap #2 Wind Totem (stops Furious Assault), break #3 Water bubble if healer trapped, OT grabs #4 Earth Rumblers." }
+    ]
   }
 };
 
