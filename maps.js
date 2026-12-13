@@ -1,11 +1,14 @@
 const BOSS_MAPS = {
   "Chillhowl": {
-    title: "Tactical Arena Replay — Perimeter Rotation & Frigid Squall",
+    title: "Tactical Arena Replay — Full 7-Stage Encounter & Perimeter Rotation",
     stages: [
-      { label: "1. Edge Pull & 5-Yd Spread", boss: {x:200,y:34}, mt: {x:188,y:20}, ot: {x:212,y:20}, melee: [{x:182,y:58},{x:200,y:62},{x:218,y:58}], ranged: [{x:145,y:115},{x:200,y:125},{x:255,y:115},{x:175,y:155},{x:225,y:155}], puddles: [], aoe: null, note: "Anchor at 12:00 wall (taunt swap at 10 Bitter Cold stacks). Spread 5+ yds in center for Stalagmite Upheaval & Snowlder Toss." },
-      { label: "2. Frigid Squall & Furious Smash", boss: {x:200,y:34}, mt: {x:142,y:80}, ot: {x:258,y:80}, melee: [{x:160,y:106},{x:200,y:114},{x:240,y:106}], ranged: [{x:135,y:135},{x:195,y:145},{x:255,y:135},{x:165,y:180},{x:225,y:180}], puddles: [], aoe: {x:200,y:46,r:62}, note: "Frigid Squall pulls inward for 10s — Tanks & Melee run past the 20-yd red ring before Furious Smash lands; step out of Blizzard." },
-      { label: "3. Snowdrift & Clockwise Drag", boss: {x:295,y:86}, mt: {x:310,y:74}, ot: {x:282,y:68}, melee: [{x:268,y:92},{x:276,y:106},{x:292,y:108}], ranged: [{x:140,y:125},{x:195,y:135},{x:240,y:145},{x:165,y:165},{x:215,y:170}], puddles: [{x:200,y:46,r:36}], aoe: null, note: "Furious Smash drops a permanent Snowdrift puddle — drag Chillhowl clockwise along the rim to clean floor." },
-      { label: "4. Chain Puddles & Raid Shift", boss: {x:342,y:180}, mt: {x:356,y:172}, ot: {x:354,y:194}, melee: [{x:318,y:162},{x:316,y:180},{x:320,y:198}], ranged: [{x:125,y:115},{x:175,y:130},{x:225,y:150},{x:145,y:160},{x:195,y:175}], puddles: [{x:200,y:46,r:36},{x:285,y:78,r:36}], aoe: {x:285,y:78,r:62}, note: "Continue rotating clockwise after each Smash while Ranged/Healers shift toward the open 7–10:00 side." }
+      { label: "1. Edge Pull & 5-Yd Spread", boss: {x:200,y:34}, mt: {x:188,y:20}, ot: {x:212,y:20}, melee: [{x:182,y:58},{x:200,y:62},{x:218,y:58}], ranged: [{x:145,y:115},{x:200,y:125},{x:255,y:115},{x:175,y:155},{x:225,y:155}], puddles: [], aoe: null, note: "Anchor Chillhowl at 12:00 wall. Ranged/Healers spread 5+ yds apart in center for Stalagmite Upheaval." },
+      { label: "2. Snowlder Toss & Blizzard", boss: {x:200,y:34}, mt: {x:188,y:20}, ot: {x:212,y:20}, melee: [{x:182,y:58},{x:200,y:62},{x:218,y:58}], ranged: [{x:120,y:120},{x:200,y:112},{x:275,y:125},{x:155,y:175},{x:245,y:175}], puddles: [{x:200,y:150,r:24}], aoe: {x:200,y:150,r:28}, note: "Sidestep Snowlder Toss shadow/roll (5-yd knockback) and move immediately out of channeled Blizzard zones." },
+      { label: "3. 10-Stack Bitter Cold Swap", boss: {x:200,y:34}, mt: {x:212,y:20}, ot: {x:188,y:20}, melee: [{x:182,y:58},{x:200,y:62},{x:218,y:58}], ranged: [{x:145,y:115},{x:200,y:125},{x:255,y:115},{x:175,y:155},{x:225,y:155}], puddles: [], aoe: {x:192,y:22,r:18}, note: "OT taunts at 10 stacks of Bitter Cold (+2% Rime Slam dmg/stack — cannot be bubbled off)." },
+      { label: "4. Frigid Squall → Run Out 20 Yds!", boss: {x:200,y:34}, mt: {x:142,y:80}, ot: {x:258,y:80}, melee: [{x:160,y:106},{x:200,y:114},{x:240,y:106}], ranged: [{x:135,y:135},{x:195,y:145},{x:255,y:135},{x:165,y:180},{x:225,y:180}], puddles: [], aoe: {x:200,y:46,r:62}, note: "Frigid Squall pulls everyone inward for 10s — Tanks & Melee run past the 20-yd red ring before Furious Smash lands!" },
+      { label: "5. Snowdrift #1 → Drag to 2:00", boss: {x:295,y:86}, mt: {x:310,y:74}, ot: {x:282,y:68}, melee: [{x:268,y:92},{x:276,y:106},{x:292,y:108}], ranged: [{x:140,y:125},{x:195,y:135},{x:240,y:145},{x:165,y:165},{x:215,y:170}], puddles: [{x:200,y:46,r:36}], aoe: null, note: "Furious Smash drops permanent Snowdrift Puddle #1 at 12:00 — tank drags Chillhowl clockwise to 2:00." },
+      { label: "6. Smash #2 → Drag to 4:00", boss: {x:342,y:180}, mt: {x:356,y:172}, ot: {x:354,y:194}, melee: [{x:318,y:162},{x:316,y:180},{x:320,y:198}], ranged: [{x:125,y:115},{x:175,y:130},{x:225,y:150},{x:145,y:160},{x:195,y:175}], puddles: [{x:200,y:46,r:36},{x:285,y:78,r:36}], aoe: {x:285,y:78,r:62}, note: "Smash #2 drops Puddle #2 at 2:00. Drag boss to 4:00 while Ranged/Healers shift left toward 7–9:00." },
+      { label: "7. Smash #3 → Hold at 6:00", boss: {x:280,y:272}, mt: {x:294,y:284}, ot: {x:266,y:286}, melee: [{x:262,y:246},{x:280,y:242},{x:296,y:248}], ranged: [{x:110,y:95},{x:155,y:110},{x:120,y:145},{x:165,y:150},{x:140,y:185}], puddles: [{x:200,y:46,r:36},{x:285,y:78,r:36},{x:338,y:175,r:36}], aoe: {x:338,y:175,r:62}, note: "Half the rim is iced (12:00–4:00). Hold at 6:00 pushing toward open 8–10:00 side while keeping 5-yd spread." }
     ]
   },
   "Khalith & Broodweaver Arrax": {
@@ -54,7 +57,6 @@ const BOSS_MAPS = {
       { label: "3. Treants Spawn & OT Pickup", boss: {x:200,y:105}, mt: {x:200,y:78}, ot: {x:265,y:135}, melee: [{x:235,y:132},{x:248,y:145},{x:220,y:138}], ranged: [{x:135,y:205},{x:178,y:215},{x:222,y:215},{x:265,y:205},{x:200,y:245}], puddles: [{x:265,y:120,r:14},{x:280,y:138,r:14},{x:260,y:152,r:14}], aoe: {x:268,y:136,r:30}, note: "Force of Nature spawns multiple Treants — OT gathers them cleanly on the right for controlled cleave (watch Thorns)." }
     ]
   },
-
   "Ancient of Decay": {
     title: "Tactical Arena Replay — Clockwise Mushroom Rotation & Mycosis Drop",
     stages: [
