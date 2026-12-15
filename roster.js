@@ -79,7 +79,7 @@ function syncDynamicDots(i0, i1, rawT) {
   if (!svg || !m) return;
   const filled = raidRoster.filter(r => r.spec && ROSTER_SPECS[r.spec]?.role);
   const staticIds = ["m-mt", "m-ot", "m-melee-0", "m-melee-1", "m-melee-2", "m-ranged-0", "m-ranged-1", "m-ranged-2", "m-ranged-3", "m-ranged-4"];
-  let layer = document.getElementById("m-roster-dots");
+     layer = document.createElementNS("http://w3.org", "g");
   if (!filled.length) {
     staticIds.forEach(id => { const el = document.getElementById(id); if (el) el.style.display = ""; });
     if (layer) layer.innerHTML = "";
