@@ -130,6 +130,8 @@ function render() {
   const raidBosses = RAIDS[state.raid];
   if (state.bossIdx >= raidBosses.length) state.bossIdx = 0;
   const boss = raidBosses[state.bossIdx];
+
+  const boss = raidBosses[state.bossIdx];
   if (state.subIdx >= boss.subs.length) state.subIdx = 0;
   const sub = boss.subs[state.subIdx];
   const resistMsg = getResistWarning(boss, state.cls, state.spec);
