@@ -121,10 +121,9 @@ function getResistWarning(boss, cls, spec) {
   return boss.resists[`${cls}:${spec}`] || boss.resists[`${cls}:*`] || null;
 }
 
+function render() {
+  const app = document.getElementById("app");
   if (typeof CLASSES === "undefined" || typeof RAIDS === "undefined") {
-    app.innerHTML = "<p style='color:#fca5a5;padding:20px'>Make sure <b>classes.js</b> and <b>raids.js</b> are in the same folder as <b>index.html</b>.</p>";
-    return;
-  }
   const cObj = CLASSES[state.cls];
   const sObj = cObj.specs[state.spec];
   const raidBosses = RAIDS[state.raid];
