@@ -124,6 +124,8 @@ function getResistWarning(boss, cls, spec) {
 function render() {
   const app = document.getElementById("app");
   if (typeof CLASSES === "undefined" || typeof RAIDS === "undefined") {
+    return;
+  }
   const cObj = CLASSES[state.cls];
   const sObj = cObj.specs[state.spec];
   const raidBosses = RAIDS[state.raid];
