@@ -151,71 +151,16 @@ function renderRosterPanel() {
       "</div>"
     ].join("");
   }).join("");
-  const buffList = ROSTER_BUFFS.map(b => {
-    const on = activeBuffs.has(b);
-    return '<div style="display:flex;justify-content:space-between;padding:4px 8px;border-radius:6px;margin-bottom:4px;font-size:0.78rem;background:' + (on ? "rgba(16,185,129,0.14)" : "var(--panel-2)") + ";color:" + (on ? "#10b981" : "var(--muted)") + ';"><span>' + b + "</span><span>" + (on ? "✓" : "—") + "</span></div>";
-  }).join("");
-  panel.innerHTML = [
-    '<div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:16px;">',
-    '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">',
-    '<h3 style="font-size:0.9rem;text-transform:uppercase;color:var(--accent);margin:0;">Raid Team (' + counts.Tank + "T / " + counts.Melee + "M / " + counts.Ranged + "R / " + counts.Healer + "H)</h3>",
-    '<div style="display:flex;gap:6px;"><button class="pill" onclick="addRosterSlot()">+ Add Slot</button><button class="pill" onclick="clearRoster()">Clear Comp</button></div>',
-    "</div>",
-    '<div style="display:grid;grid-template-columns:1fr 230px;gap:14px;align-items:start;">',
-    "<div>" + rows + "</div>",
-    '<div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;"><div style="font-size:0.78rem;font-weight:800;color:var(--accent);margin-bottom:6px;text-transform:uppercase;">Raid Buffs</div>' + buffList + "</div>",
-    "</div></div>"
-  ].join("");
-}
-
-function initRosterTab() {
-  const tabsWrap = document.querySelector(".page-tabs");
-  if (!tabsWrap || document.getElementById("roster-tab-btn")) return;
-  const tabs = Array.from(tabsWrap.querySelectorAll(".page-tab"));
-  const btn = document.createElement("button");
-  btn.id = "roster-tab-btn";
-  btn.className = "page-tab";
-  btn.textContent = "Raid Team";
-  if (tabs.length >= 2) tabsWrap.insertBefore(btn, tabs[1]);
-  else tabsWrap.appendChild(btn);
-
-  const panel = document.createElement("div");
-  panel.id = "roster-panel";
-  panel.style.display = "none";
-  tabsWrap.parentElement.insertAdjacentElement("afterend", panel);
-
-  const hideRoster = () => {
-    btn.classList.remove("active");
-    panel.style.display = "none";
-    Array.from(panel.parentElement.children).forEach(el => {
-      if (el !== panel && el !== tabsWrap.parentElement && el.dataset.rosterHidden === "1") {
-        el.style.display = "";
-        delete el.dataset.rosterHidden;
-      }
-    });
-  };
-  tabs.forEach(t => t.addEventListener("click", hideRoster));
-  btn.addEventListener("click", () => {
-    tabs.forEach(t => t.classList.remove("active"));
-    btn.classList.add("active");
-    Array.from(panel.parentElement.children).forEach(el => {
-      if (el !== panel && el !== tabsWrap.parentElement && el.style.display !== "none") {
-        el.dataset.rosterHidden = "1";
-        el.style.display = "none";
-      }
-    });
-    panel.style.display = "block";
-    renderRosterPanel();
-  });
-
-  if (typeof window.drawFrame === "function") {
+function hookRosterToMaps() {
+  if (typeof window.drawFrame === "function" && !window.drawFrame._rosterHooked) {
     const origDraw = window.drawFrame;
     window.drawFrame = function(i0, i1, rawT) {
       origDraw.apply(this, arguments);
       syncDynamicDots(i0, i1, rawT);
     };
+    window.drawFrame._rosterHooked = true;
   }
 }
 
-window.addEventListener("DOMContentLoaded", initRosterTab);
-
+hookRosterToMaps();
+if (typeof state !== "undefined" && state.page === "roster") renderRosterPanel();
