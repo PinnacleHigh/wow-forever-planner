@@ -68,10 +68,19 @@ function rolePoint(role, idx, s0, s1, t) {
   const meleePts = s0.melee.map((p, i) => mix(p, s1.melee[i]));
   const rangedPts = s0.ranged.map((p, i) => mix(p, s1.ranged[i]));
   if (role === "Tank") return spread(tankPts, idx, 0);
-  if (role === "Melee") return spread(meleePts, idx, 0);
-  if (role === "Ranged") return spread(rangedPts, idx, 0);
-  return spread(rangedPts, idx, 18);
-}
+  const staticIds = ["m-mt", "m-ot", "m-melee-0", "m-melee-1", "m-melee-2", "m-ranged-0", "m-ranged-1", "m-ranged-2", "m-ranged-3", "m-ranged-4"];
+  let layer = document.getElementById("m-roster-dots");
+  if (!filled.length) {
+    staticIds.forEach(id => { const el = document.getElementById(id); if (el) el.style.display = ""; });
+    if (layer) layer.innerHTML = "";
+    return;
+  }
+  staticIds.forEach(id => { const el = document.getElementById(id); if (el) el.style.display = "none"; });
+  if (!layer) {
+    layer = document.createElementNS("http:" + "https://w3.org", "g");
+    layer.id = "m-roster-dots";
+    svg.appendChild(layer);
+  }
 
 function syncDynamicDots(i0, i1, rawT) {
   const svg = document.getElementById("tactical-svg");
