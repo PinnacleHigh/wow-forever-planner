@@ -137,11 +137,11 @@ function render() {
   const resistMsg = getResistWarning(boss, state.cls, state.spec);
 
   app.innerHTML = `
-    <header>
-      <div class="title-wrap">
-        <h1>WoW: Forever — Raid Prep & Boss Guide</h1>
-        <p>Personal checklist auto-saves locally in your browser</p>
-      </div>
+<div class="page-tabs">
+<button class="page-tab ${state.page === 'prep' ? 'active' : ''}" onclick="state.page='prep';save();render()">1. Raid Prep & Checklist</button>
+<button class="page-tab ${state.page === 'roster' ? 'active' : ''}" onclick="state.page='roster';save();render()">2. Raid Team</button>
+<button class="page-tab ${state.page === 'raid' ? 'active' : ''}" onclick="state.page='raid';save();render()">3. In-Raid Boss Guide</button>
+</div>
       <div class="page-tabs">
         <button class="page-tab ${state.page === 'prep' ? 'active' : ''}" onclick="state.page='prep';save();render()">1. Raid Prep & Checklist</button>
         <button class="page-tab ${state.page === 'raid' ? 'active' : ''}" onclick="state.page='raid';save();render()">2. In-Raid Boss Guide</button>
