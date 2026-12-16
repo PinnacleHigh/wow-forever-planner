@@ -172,7 +172,7 @@ function render() {
         </div>
       </div>
     </div>
-    ${state.page === "prep" ? `
+${state.page === "roster" ? `<div id="roster-panel"></div>` : state.page === "prep" ? `
       <div class="prep-header">
         <div class="tier-toggle">
           <button class="pill ${state.tier === 'best' ? 'active' : ''}" onclick="state.tier='best';save();render()">Best (Full Push)</button>
@@ -272,6 +272,7 @@ function render() {
       </div>
     `}
   `;
+  if (state.page === "roster" && typeof renderRosterPanel === "function") renderRosterPanel();
 }
 render();
 </script>
