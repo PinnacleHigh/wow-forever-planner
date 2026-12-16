@@ -128,21 +128,24 @@ function render() {
     return;
   }
   const cObj = CLASSES[state.cls];
-  const sObj = cObj.specs[state.spec];
-  const raidBosses = RAIDS[state.raid];
-  if (state.bossIdx >= raidBosses.length) state.bossIdx = 0;
   const boss = raidBosses[state.bossIdx];
-<header>
-<div class="title-wrap">
-<h1>WoW: Forever — Raid Prep & Boss Guide</h1>
-<p>Personal checklist auto-saves locally in your browser</p>
-</div>
-<div class="page-tabs">
-<button class="page-tab ${state.page === 'prep' ? 'active' : ''}" onclick="state.page='prep';save();render()">1. Raid Prep & Checklist</button>
-<button class="page-tab ${state.page === 'roster' ? 'active' : ''}" onclick="state.page='roster';save();render()">2. Raid Team</button>
-<button class="page-tab ${state.page === 'raid' ? 'active' : ''}" onclick="state.page='raid';save();render()">3. In-Raid Boss Guide</button>
-</div>
-</header>
+  if (state.subIdx >= boss.subs.length) state.subIdx = 0;
+  const sub = boss.subs[state.subIdx];
+  const resistMsg = getResistWarning(boss, state.cls, state.spec);
+
+  app.innerHTML = `
+    <header>
+      <div class="title-wrap">
+        <h1>WoW: Forever — Raid Prep & Boss Guide</h1>
+        <p>Personal checklist auto-saves locally in your browser</p>
+      </div>
+      <div class="page-tabs">
+        <button class="page-tab ${state.page === 'prep' ? 'active' : ''}" onclick="state.page='prep';save();render()">1. Raid Prep & Checklist</button>
+        <button class="page-tab ${state.page === 'roster' ? 'active' : ''}" onclick="state.page='roster';save();render()">2. Raid Team</button>
+        <button class="page-tab ${state.page === 'raid' ? 'active' : ''}" onclick="state.page='raid';save();render()">3. In-Raid Boss Guide</button>
+      </div>
+    </header>
+
     <div class="selector-box">
       <div class="class-row">
         ${Object.entries(CLASSES).map(([cName, cData]) => `
@@ -168,7 +171,6 @@ function render() {
         </div>
       </div>
     </div>
-${state.page === "roster" ? `<div id="roster-panel"></div>` : state.page === "prep" ? `
       <div class="prep-header">
         <div class="tier-toggle">
           <button class="pill ${state.tier === 'best' ? 'active' : ''}" onclick="state.tier='best';save();render()">Best (Full Push)</button>
