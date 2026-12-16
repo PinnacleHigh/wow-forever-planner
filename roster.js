@@ -57,7 +57,15 @@ function clearRoster() {
 
 function rolePoint(role, idx, s0, s1, t) {
   const mix = (a, b) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
-  const spread = (pts, i, yShift) => {
-   const mapRoles = { Tank: tankPts, Melee: meleePts, Ranged: rangedPts };
-  return spread(mapRoles[role] || rangedPts, idx, role === "Healer" ? 18 : 0);
+  const spread = (pts, i, yOff) => {
+    const b = pts[i % pts.length], row = Math.floor(i / pts.length);
+    const dx = row ? ((i % 2 ? -1 : 1) * 12 * row) : 0;
+    return { x: Math.max(20, Math.min(380, b.x + dx)), y: Math.min(295, b.y + yOff + row * 10) };
+  };
+  const zones = {
+    Tank: [mix(s0.mt, s1.mt), mix(s0.ot, s1.ot)],
+    Melee: s0.melee.map((p, i) => mix(p, s1.melee[i])),
+    Ranged: s0.ranged.map((p, i) => mix(p, s1.ranged[i]))
+  };
+  return spread(zones[role] || zones.Ranged, idx, role === "Healer" ? 18 : 0);
 }
