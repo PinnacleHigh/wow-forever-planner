@@ -275,6 +275,8 @@ ${state.page === "roster" ? `<div id="roster-panel"></div>` : state.page === "pr
   if (state.page === "roster" && typeof renderRosterPanel === "function") renderRosterPanel();
 }
 render();
+  render();
+setTimeout(() => { if (state.page === "roster" && typeof renderRosterPanel === "function") renderRosterPanel(); }, 0);
 </script>
     <script src="maps.js"></script>
    <script src="rosters.js"></script>
