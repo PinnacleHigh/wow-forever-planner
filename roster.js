@@ -68,4 +68,64 @@ function rolePoint(role, idx, s0, s1, t) {
     Ranged: s0.ranged.map((p, i) => mix(p, s1.ranged[i]))
   };
   return spread(zones[role] || zones.Ranged, idx, role === "Healer" ? 18 : 0);
+  function syncDynamicDots(i0, i1, rawT) {
+  const svg = document.getElementById("tactical-svg");
+  const m = (typeof BOSS_MAPS !== "undefined") && BOSS_MAPS[mapBoss];
+  if (!svg || !m) return;
+  const filled = raidRoster.filter(r => r.spec && ROSTER_SPECS[r.spec]?.role);
+  const staticIds = ["m-mt", "m-ot", "m-melee-0", "m-melee-1", "m-melee-2", "m-ranged-0", "m-ranged-1", "m-ranged-2", "m-ranged-3", "m-ranged-4"];
+  let layer = document.getElementById("m-roster-dots");
+  if (!filled.length) {
+    staticIds.forEach(id => { const el = document.getElementById(id); if (el) el.style.display = ""; });
+    if (layer) layer.innerHTML = "";
+    return;
+  }
+  staticIds.forEach(id => { const el = document.getElementById(id); if (el) el.style.display = "none"; });
+  if (!layer) {
+    layer = document.createElementNS(svg.namespaceURI, "g");
+    layer.id = "m-roster-dots";
+    svg.appendChild(layer);
+  }
+  const s0 = m.stages[i0], s1 = m.stages[i1], t = ease(Math.min(1, rawT * 1.45));
+  const groups = { Tank: [], Melee: [], Ranged: [], Healer: [] };
+  filled.forEach(r => groups[ROSTER_SPECS[r.spec].role].push(r));
+  const shapes = [];
+  Object.entries(groups).forEach(([role, list]) => {
+    list.forEach((r, idx) => {
+      const info = ROSTER_SPECS[r.spec], pt = rolePoint(role, idx, s0, s1, t), rad = role === "Tank" ? 7 : 5.5;
+      const tip = (r.name || r.spec) + " — " + role;
+      const tag = role === "Tank" ? '<text x="0" y="2.4" fill="#111" font-size="5.5" font-weight="bold" text-anchor="middle">' + (idx === 0 ? "MT" : idx === 1 ? "OT" : "T" + (idx + 1)) + "</text>" : "";
+      shapes.push('<g transform="translate(' + pt.x.toFixed(1) + "," + pt.y.toFixed(1) + ')"><title>' + tip.replace(/</g, "&lt;") + '</title><circle cx="0" cy="0" r="' + rad + '" fill="' + info.color + '" stroke="#0b0e14" stroke-width="1"/>' + tag + "</g>");
+    });
+  });
+  layer.innerHTML = shapes.join("");
+}
+
+function renderRosterPanel() {
+  const panel = document.getElementById("roster-panel");
+  if (!panel) return;
+  const activeBuffs = new Set(), counts = { Tank: 0, Melee: 0, Ranged: 0, Healer: 0 };
+  raidRoster.forEach(s => {
+    const info = ROSTER_SPECS[s.spec];
+    if (info && info.role) { counts[info.role]++; info.buffs.forEach(b => activeBuffs.add(b)); }
+  });
+  const opts = (sel) => Object.entries(ROSTER_SPECS).map(([k, v]) => '<option value="' + k + '"' + (sel === k ? " selected" : "") + ">" + v.label + "</option>").join("");
+  const rows = raidRoster.map((entry, idx) => {
+    const info = ROSTER_SPECS[entry.spec] || ROSTER_SPECS[""];
+    return '<div style="display:grid;grid-template-columns:34px 12px 1fr 70px 135px;gap:8px;align-items:center;padding:6px 8px;background:var(--panel-2);border:1px solid var(--border);border-radius:8px;margin-bottom:6px;"><span style="font-size:0.78rem;color:var(--muted);">#' + (idx + 1) + '</span><span style="width:11px;height:11px;border-radius:50%;background:' + info.color + ';display:inline-block;"></span><select onchange="setRosterSlot(' + idx + ',\'spec\',this.value)" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px 6px;font-size:0.8rem;">' + opts(entry.spec) + '</select><span style="font-size:0.74rem;font-weight:700;color:var(--accent);text-align:center;">' + (info.role || "—") + '</span><input type="text" value="' + entry.name.replace(/"/g, "&quot;") + '" placeholder="Player name" onchange="setRosterSlot(' + idx + ',\'name\',this.value)" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px 6px;font-size:0.8rem;" /></div>';
+  }).join("");
+  const buffList = ROSTER_BUFFS.map(b => {
+    const on = activeBuffs.has(b);
+    return '<div style="display:flex;justify-content:space-between;padding:4px 8px;border-radius:6px;margin-bottom:4px;font-size:0.78rem;background:' + (on ? "rgba(16,185,129,0.14)" : "var(--panel-2)") + ";color:" + (on ? "#10b981" : "var(--muted)") + ';"><span>' + b + "</span><span>" + (on ? "✓" : "—") + "</span></div>";
+  }).join("");
+  panel.innerHTML = '<div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:16px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;"><h3 style="font-size:0.9rem;text-transform:uppercase;color:var(--accent);margin:0;">Raid Team (' + counts.Tank + "T / " + counts.Melee + "M / " + counts.Ranged + "R / " + counts.Healer + 'H)</h3><div style="display:flex;gap:6px;"><button class="pill" onclick="addRosterSlot()">+ Add Slot</button><button class="pill" onclick="clearRoster()">Clear Comp</button></div></div><div style="display:grid;grid-template-columns:1fr 230px;gap:14px;align-items:start;"><div>' + rows + '</div><div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;"><div style="font-size:0.78rem;font-weight:800;color:var(--accent);margin-bottom:6px;text-transform:uppercase;">Raid Buffs</div>' + buffList + "</div></div></div>";
+}
+
+if (typeof window.drawFrame === "function" && !window.drawFrame._rosterHooked) {
+  const origDraw = window.drawFrame;
+  window.drawFrame = function(i0, i1, rawT) { origDraw.apply(this, arguments); syncDynamicDots(i0, i1, rawT); };
+  window.drawFrame._rosterHooked = true;
+}
+if (typeof state !== "undefined" && state.page === "roster") renderRosterPanel();
+
 }
