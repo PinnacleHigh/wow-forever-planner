@@ -68,6 +68,7 @@ function rolePoint(role, idx, s0, s1, t) {
     Ranged: s0.ranged.map((p, i) => mix(p, s1.ranged[i]))
   };
   return spread(zones[role] || zones.Ranged, idx, role === "Healer" ? 18 : 0);
+}
   function syncDynamicDots(i0, i1, rawT) {
   const svg = document.getElementById("tactical-svg");
   const m = (typeof BOSS_MAPS !== "undefined") && BOSS_MAPS[mapBoss];
@@ -127,5 +128,3 @@ if (typeof window.drawFrame === "function" && !window.drawFrame._rosterHooked) {
   window.drawFrame._rosterHooked = true;
 }
 if (typeof state !== "undefined" && state.page === "roster") renderRosterPanel();
-
-}
