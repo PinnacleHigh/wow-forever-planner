@@ -127,6 +127,14 @@ if (typeof window.drawFrame === "function" && !window.drawFrame._rosterHooked) {
   window.drawFrame = function(i0, i1, rawT) { origDraw.apply(this, arguments); syncDynamicDots(i0, i1, rawT); };
   window.drawFrame._rosterHooked = true;
 }
+const patchBox = document.createElement("details");
+patchBox.style.cssText = "background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:0.84rem;";
+patchBox.innerHTML = "<summary style='cursor:pointer;font-weight:800;color:var(--accent)'>Dec 16 Raid Hotfixes (Barrow Deeps, Hyjal & Onyxia)</summary>" +
+  "<ul style='margin:8px 0 0 18px;line-height:1.5'><li><b>Barrow Deeps:</b> Trash −15% HP / −25% melee; Ravus & Darlissa −40% HP/melee; Well of Sorrow enrage +60s.</li>" +
+  "<li><b>Hyjal Summit:</b> Trash −15% HP / −25% melee; Battalion −40% HP; Nythus −20% HP; Wild King −60% HP & −60% Dreamfall.</li>" +
+  "<li><b>Onyxia's Lair:</b> Onyxia −33% HP; Guards & Whelps −30% HP.</li></ul>";
+document.querySelector(".container")?.prepend(patchBox);
+
 if (typeof state !== "undefined" && state.page === "roster") renderRosterPanel();
 
 const patchBox = document.createElement("details");
